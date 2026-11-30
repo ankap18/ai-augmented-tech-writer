@@ -8,3 +8,7 @@
 # Fictional example API used in the portfolio API docs.
 # The domain doesn't exist, on purpose.
 ^https?://([a-z0-9-]+\.)*synonyms\.io
+
+# LinkedIn blocks automated requests and answers with status 999,
+# even when the profile page exists. Check these links by hand.
+^https?://([a-z0-9-]+\.)*linkedin\.com

@@ -1,0 +1,61 @@
+/* Same sticky, scrolling column as the original TOC */
+.tableOfContents {
+  max-height: calc(100vh - (var(--ifm-navbar-height) + 2rem));
+  overflow-y: auto;
+  position: sticky;
+  top: calc(var(--ifm-navbar-height) + 1rem);
+}
+
+@media (max-width: 996px) {
+  .tableOfContents {
+    display: none;
+  }
+}
+
+.title {
+  margin: 0 0 0.6rem;
+  font-size: 0.9rem;
+  font-weight: var(--ifm-font-weight-semibold);
+  color: var(--ifm-color-emphasis-800);
+}
+
+/* Sits under a thin divider. Both start at the top-level heading text, past
+   the rail (2px rail + 0.9rem link padding), and the divider runs to the
+   right edge of the column. */
+.scrollToTop {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: calc(100% - (0.9rem + 2px));
+  margin: 1.25rem 0 0.5rem calc(0.9rem + 2px);
+  padding: 1.1rem 0 0;
+  border: 0;
+  border-top: 1px solid var(--ifm-color-emphasis-200);
+  background: none;
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--ifm-color-emphasis-700);
+  cursor: pointer;
+}
+
+/* Hidden at the top of the page. It keeps its space, so nothing moves when
+   it fades in. */
+.scrollToTop {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s, visibility 0.2s;
+}
+
+.scrollToTopShown {
+  opacity: 1;
+  visibility: visible;
+}
+
+.scrollToTop:hover {
+  color: var(--ifm-color-primary);
+}
+
+.arrow {
+  width: 0.9rem;
+  height: 0.9rem;
+}

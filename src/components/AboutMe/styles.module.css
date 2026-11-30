@@ -1,0 +1,475 @@
+/* Shared tint, the same as the homepage feature band. */
+.hero,
+.cta {
+  --about-tint: color-mix(in srgb, var(--ifm-color-primary) 7%, var(--ifm-background-color));
+}
+
+/* ---------- Icons ---------- */
+
+.icon {
+  width: 1.25em;
+  height: 1.25em;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+[data-theme='dark'] .icon {
+  filter: invert(1);
+}
+
+/* ---------- Hero ---------- */
+
+/* The same blue band as the closing "Let's work together" box, so the page
+   opens and ends the same way. */
+.hero {
+  margin: 0 0 2.5rem;
+  padding: 1.5rem 1.75rem;
+  border-radius: var(--ifm-card-border-radius);
+  background: var(--about-tint);
+}
+
+.hero > p {
+  font-size: 1.15rem;
+  line-height: 1.7;
+}
+
+.hero > :first-child {
+  margin-top: 0;
+}
+
+.hero > :last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Principles ---------- */
+
+/* Tiles share one minimum height (room for a two-line title), so every
+   tile is the same size. The open panel is a grid item too, placed right
+   after the selected tile's row and spanning the full width. */
+.principleGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: 0.75rem;
+  margin: 1.5rem 0 2.5rem;
+}
+
+.principleTile {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 4.5rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: var(--ifm-card-border-radius);
+  background: var(--ifm-background-surface-color);
+  color: inherit;
+  font: inherit;
+  font-size: 0.95rem;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--ifm-transition-fast) ease,
+    background-color var(--ifm-transition-fast) ease,
+    box-shadow var(--ifm-transition-fast) ease;
+}
+
+/* Hover: a light blue tint and blue border, the same as a timeline entry.
+   Used by both the principle and the skill tiles. */
+.principleTile:hover {
+  border-color: var(--ifm-color-primary);
+  background: color-mix(in srgb, var(--ifm-color-primary) 6%, var(--ifm-background-surface-color));
+}
+
+.principleTile:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+/* Selected and open states match an open timeline entry: an 8% blue fill
+   and a 2px outline made of a 1px border plus a 1px ring (box-shadow), so
+   nothing inside shifts when a tile is selected. */
+.principleTileSelected,
+.principleTileSelected:hover {
+  border-color: var(--ifm-color-primary);
+  background: color-mix(in srgb, var(--ifm-color-primary) 8%, var(--ifm-background-surface-color));
+  box-shadow: 0 0 0 1px var(--ifm-color-primary);
+}
+
+.principlePanel {
+  /* Mix with the surface color, not --ifm-background-color: that one is
+     transparent in light mode, which made the notch see-through, so the
+     panel's top border showed across it. */
+  --panel-bg: color-mix(in srgb, var(--ifm-color-primary) 8%, var(--ifm-background-surface-color));
+  position: relative;
+  grid-column: 1 / -1;
+  margin: 0.4rem 0 0.5rem;
+  padding: 1.4rem 1.6rem;
+  border: 1px solid var(--ifm-color-primary);
+  border-radius: var(--ifm-card-border-radius);
+  background: var(--panel-bg);
+  box-shadow: 0 0 0 1px var(--ifm-color-primary);
+}
+
+/* The notch: a square turned 45°, showing only its top-left borders, so it
+   reads as a point on the panel's top edge. JavaScript sets its left. */
+.notch {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  margin-left: -9px;
+  border-top: 2px solid var(--ifm-color-primary);
+  border-left: 2px solid var(--ifm-color-primary);
+  border-radius: 3px 0 0 0;
+  background: var(--panel-bg);
+  transform: rotate(45deg);
+  transition: left 0.25s ease;
+}
+
+.principleText:not([hidden]) {
+  animation: principleIn 0.25s ease;
+}
+
+@keyframes principleIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.principleTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 0.6rem;
+  font-size: 1.15rem;
+}
+
+.principleText > :last-child {
+  margin-bottom: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notch {
+    transition: none;
+  }
+
+  .principleText:not([hidden]) {
+    animation: none;
+  }
+}
+
+/* Two tiles per row on phones. */
+@media (max-width: 480px) {
+  .principleGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .principleTile {
+    min-height: 5.25rem;
+    padding: 0.7rem 0.75rem;
+    font-size: 0.9rem;
+  }
+
+  .principlePanel {
+    padding: 1.1rem 1.1rem;
+  }
+}
+
+/* ---------- Timeline ---------- */
+
+/* Newest first. Each entry: a year pill on the vertical line, and a box
+   whose first row (role and company) opens the description inside the
+   same box. When open, the pill is selected and an arrow on the box's left
+   edge points at it, like the principles panel.
+
+   The pill and the row share one fixed height (--row-height), so the pill,
+   the arrow, and the first line of the row stay on one center line. */
+.timeline {
+  --pill-width: 6.25rem;
+  --pill-gap: 1.1rem;
+  --pill-height: 1.6rem;
+  --row-height: 3rem;
+  --box-bg: var(--ifm-background-surface-color);
+  position: relative;
+  margin: 1.5rem 0 2.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.timelineItem {
+  position: relative;
+  margin: 0;
+  padding: 0 0 0.75rem calc(var(--pill-width) + var(--pill-gap));
+}
+
+/* The line, drawn per entry so it can stop at the first and last pill. */
+.timelineItem::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--pill-width) / 2 - 1px);
+  width: 2px;
+  background: var(--ifm-color-emphasis-300);
+}
+
+.timelineItem:first-child::before {
+  top: calc(var(--row-height) / 2);
+}
+
+.timelineItem:last-child::before {
+  bottom: auto;
+  height: calc(var(--row-height) / 2);
+}
+
+/* Solid fill, so the line doesn't show through the pill in light mode. */
+.yearPill {
+  position: absolute;
+  top: calc((var(--row-height) - var(--pill-height)) / 2);
+  left: 0;
+  width: var(--pill-width);
+  height: var(--pill-height);
+  padding: 0;
+  border: 1.5px solid var(--ifm-color-primary);
+  border-radius: 999px;
+  background: var(--box-bg);
+  color: var(--ifm-color-primary);
+  font: inherit;
+  font-size: 0.78rem;
+  line-height: calc(var(--pill-height) - 3px);
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--entry-transition), color var(--entry-transition);
+}
+
+/* A short line from the pill to the box, so the two read as one entry.
+   When the entry is open, the arrow takes its place. */
+.yearPill::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  width: calc(var(--pill-gap) + 1.5px);
+  height: 1.5px;
+  margin-top: -0.75px;
+  background: var(--ifm-color-emphasis-300);
+  transition: background-color var(--entry-transition);
+}
+
+.timelineItemOpen .yearPill::after {
+  display: none;
+}
+
+/* The pill and the box react together: hovering anywhere on an entry
+   highlights both, and opening it selects both. */
+.timelineItem {
+  --entry-transition: var(--ifm-transition-fast) ease;
+}
+
+.timelineItem:hover .yearPill {
+  background: color-mix(in srgb, var(--ifm-color-primary) 12%, var(--box-bg));
+}
+
+.timelineItem:hover .yearPill::after {
+  background: var(--ifm-color-primary);
+}
+
+.timelineItemOpen .yearPill,
+.timelineItemOpen:hover .yearPill {
+  background: var(--ifm-color-primary);
+  color: var(--box-bg);
+}
+
+/* The box keeps a 1px border in every state. Hover and open add an outer
+   ring with box-shadow instead of a thicker border, so nothing inside
+   shifts and the change animates in step with the pill. */
+.timelineCard {
+  /* The box and its arrow share this fill, so the arrow blends into it. */
+  --card-bg: var(--box-bg);
+  position: relative;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: var(--ifm-card-border-radius);
+  background: var(--card-bg);
+  transition: border-color var(--entry-transition), box-shadow var(--entry-transition),
+    background-color var(--entry-transition);
+}
+
+/* Hover: a light blue tint, matching the pill's hover tint. */
+.timelineItem:hover .timelineCard {
+  --card-bg: color-mix(in srgb, var(--ifm-color-primary) 6%, var(--box-bg));
+  border-color: var(--ifm-color-primary);
+}
+
+/* Open: a 2px outline like the principles panel (1px border + 1px ring)
+   and a light blue fill, so the box is selected along with its pill. */
+.timelineItemOpen .timelineCard,
+.timelineItemOpen:hover .timelineCard {
+  --card-bg: color-mix(in srgb, var(--ifm-color-primary) 8%, var(--box-bg));
+  border-color: var(--ifm-color-primary);
+  box-shadow: 0 0 0 1px var(--ifm-color-primary);
+}
+
+/* The arrow: a square turned 45°, showing only its left and bottom
+   borders, so it reads as a point on the box's left edge. */
+.timelineArrow {
+  display: none;
+  position: absolute;
+  top: calc(var(--row-height) / 2 - 9px);
+  left: -11px;
+  width: 18px;
+  height: 18px;
+  border-bottom: 2px solid var(--ifm-color-primary);
+  border-left: 2px solid var(--ifm-color-primary);
+  border-radius: 0 0 0 3px;
+  background: var(--card-bg);
+  transform: rotate(45deg);
+}
+
+.timelineItemOpen .timelineArrow {
+  display: block;
+}
+
+.timelineHeading {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.timelineToggle {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: var(--row-height);
+  padding: 0.55rem 1rem;
+  border: 0;
+  border-radius: var(--ifm-card-border-radius);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.timelineToggle:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+/* Role and company on one line; long titles wrap naturally. */
+.timelineText {
+  flex: 1;
+  line-height: 1.4;
+}
+
+.timelineRole {
+  font-weight: var(--ifm-font-weight-semibold);
+}
+
+.timelineCompany {
+  color: var(--ifm-color-emphasis-700);
+  font-weight: var(--ifm-font-weight-normal);
+}
+
+.timelineBody {
+  padding: 0 1rem 0.9rem;
+  font-size: 0.95rem;
+}
+
+.timelineBody:not([hidden]) {
+  animation: principleIn 0.25s ease;
+}
+
+.timelineBody > :last-child {
+  margin-bottom: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timelineBody:not([hidden]) {
+    animation: none;
+  }
+
+  .yearPill {
+    transition: none;
+  }
+}
+
+/* Phones: a narrower pill column. */
+@media (max-width: 480px) {
+  .timeline {
+    --pill-width: 5.25rem;
+    --pill-gap: 0.9rem;
+  }
+
+  .yearPill {
+    font-size: 0.72rem;
+  }
+
+  .timelineToggle {
+    padding: 0.5rem 0.75rem;
+  }
+
+  .timelineBody {
+    padding: 0 0.75rem 0.75rem;
+  }
+}
+
+/* Read by screen readers, not shown. */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Skills ---------- */
+
+/* Skills reuse the principles grid (tagGrid variant): in the open box, a
+   group's Markdown list shows as tags instead of bullets. */
+.tagGrid .principleText ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tagGrid .principleText li {
+  margin: 0;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--ifm-color-primary) 35%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ifm-color-primary) 8%, var(--ifm-background-surface-color));
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+/* ---------- Call to action ---------- */
+
+.cta {
+  margin: 2.5rem 0 0;
+  padding: 1.5rem 1.75rem;
+  border-radius: var(--ifm-card-border-radius);
+  background: var(--about-tint);
+  text-align: center;
+}
+
+.cta h2 {
+  margin-top: 0;
+}
+
+.cta > :last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 480px) {
+  .hero,
+  .cta {
+    padding: 1.25rem 1.1rem;
+  }
+}

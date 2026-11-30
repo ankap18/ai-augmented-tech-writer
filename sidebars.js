@@ -165,6 +165,7 @@ tutorialSidebar: [
           ],
         },
         'ai-stuff/copilot-report-about-site',
+        'ai-stuff/jira-mcp-with-claude',
       ],
     },
 

@@ -198,6 +198,9 @@ const config = {
           (id) => `${id}.md*`,
         ),
         generateMarkdownFiles: true,
+        // Drop MDX import lines (such as the About me page's components)
+        // from the .md copies and llms-full.txt. They mean nothing to a reader.
+        excludeImports: true,
         // Blog posts are listed too. The Docusaurus sample posts in
         // blog/_docusaurus-examples aren't published, so they stay out.
         includeBlog: true,

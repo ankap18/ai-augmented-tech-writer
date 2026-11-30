@@ -1,0 +1,301 @@
+---
+title: 'About me: quick reference'
+# Keep the sidebar, breadcrumbs, and doc cards short.
+sidebar_label: About me
+description: Who I am, how I work, and the skills I bring to technical writing
+# Cards, timeline items, and skill groups are h3s; list only the sections.
+toc_max_heading_level: 2
+sidebar_custom_props:
+  card_icon: img/icons/ai-head.svg
+  card_icon_invert_dark: true
+---
+
+import {
+  Hero,
+  PrincipleGrid,
+  PrincipleCard,
+  Timeline,
+  TimelineItem,
+  SkillGrid,
+  SkillGroup,
+  CallToAction,
+} from '@site/src/components/AboutMe';
+
+<Hero>
+
+I'm Anna Korolivska, a technical writer with 15+ years of experience turning complex platforms into clear docs. I structure content for both people and AI retrieval, build AI workflows for technical writers, and create the style guides, templates, and review processes that keep docs consistent.
+
+</Hero>
+
+## My principles
+
+The following principles define my approach to technical communication. Select a card to read more.
+
+<PrincipleGrid>
+
+<PrincipleCard icon="/img/icons/arrow-down-wide-narrow.svg">
+
+### Turn chaos into order
+
+I like designing processes that bring clarity and consistency — not process for its own sake, but process that removes friction. A clear workflow tells everyone what happens next, so writers spend their energy on content, not on chasing status.
+
+</PrincipleCard>
+
+<PrincipleCard icon="/img/icons/blocks.svg">
+
+### Think in systems
+
+I see documentation as a system, not a pile of pages. Content, product, people, processes, and tools all connect, so a change in one part affects all the others. Before I write, I look at the whole:
+
+- **Ontology** — how concepts relate to each other
+- **Taxonomy** — how they're named and categorized
+- **Information architecture** — how readers find and navigate them
+- **Workflows** — how content is created, reviewed, and kept up to date
+
+</PrincipleCard>
+
+<PrincipleCard icon="/img/icons/spell-check.svg">
+
+### Use a style guide
+
+When many writers contribute to the same docs, readers should hear one voice. A style guide and templates make that possible. They also save writers time and mental energy, because the small decisions are already made.
+
+</PrincipleCard>
+
+<PrincipleCard icon="/img/icons/binoculars.svg">
+
+### Keep exploring
+
+I love learning how things work under the hood and finding better ways to do things. That's what makes me happiest at work.
+
+P.S. Even when I'm not in a curious mood, I push myself to be. Technology changes too fast to stand still.
+
+</PrincipleCard>
+
+<PrincipleCard icon="/img/icons/handshake.svg">
+
+### Collaborate
+
+Complex systems have many moving parts, and no one person knows them all. I talk to developers, product managers, and designers, ask the questions others skip, and connect the dots. Different perspectives close knowledge gaps and make docs more accurate.
+
+</PrincipleCard>
+
+<PrincipleCard icon="/img/icons/list-checks.svg">
+
+### Ask for feedback
+
+My peers are my first readers and testers, and I'm grateful for every comment. AI can speed up reviews, but quality still needs a human who curates the result — especially when you use AI. 🙂
+
+</PrincipleCard>
+
+<PrincipleCard icon="/img/icons/zap.svg">
+
+### Keep it simple
+
+I cut the fluff so readers get exactly what they need. That means keeping explanations out of how-to guides, using progressive disclosure, and writing in plain language. Less is more.
+
+</PrincipleCard>
+
+<PrincipleCard icon="/img/icons/bot.svg">
+
+### Write for AI
+
+People aren't the only ones reading docs anymore. AI search and coding agents read them too, and they work with chunks, not whole pages. So I write self-contained sections with clear headings, name things explicitly instead of using vague words like *it* and *this*, and add metadata that gives each chunk context. Docs that work well for AI are usually clearer for people too.
+
+</PrincipleCard>
+
+</PrincipleGrid>
+
+## My path
+
+Here are the milestones that shaped how I write today, newest first. Select a role to read more.
+
+<Timeline>
+
+<TimelineItem>
+
+### 2025 – now · AI-augmented technical writing
+
+I started exploring where AI makes documentation work better, and where it needs a writer in charge. I built this portfolio site with Claude Code: guides on how AI search chunks and retrieves docs, llms.txt and a Copy for LLM button, and automated pull request checks in GitHub Actions. I also translate the Diátaxis documentation framework into Ukrainian as a volunteer, with AI-assisted review, and completed Anthropic's Claude 101 and LinkedIn Learning's Agentic AI courses. Read more in [My AI journey](./intro-my-ai-journey.md).
+
+</TimelineItem>
+
+<TimelineItem>
+
+### 2022 – 2026 · Senior → Lead Technical Writer, Ocado
+
+I documented the Ocado Smart Platform, an end-to-end e-commerce, fulfillment, and logistics platform for online grocery: API docs, data feeds, webhooks, integration guides, feature guides, and release notes. I created an API style guide adopted across teams, replaced spreadsheet-based data feed specs with a single source of truth, and redesigned our peer review process. As lead, I managed a team of three writers and built AI workflows for reviews and release notes.
+
+</TimelineItem>
+
+<TimelineItem>
+
+### 2016 – 2022 · Senior Technical Writer and Business Analyst, DataClarity
+
+At a data analytics and data science platform, I built the documentation from scratch: I assessed what existed, chose the tools, and set the content strategy. I wrote online help, user guides, context-sensitive help, and the API documentation, and created the style guide and UI text guidelines. As a business analyst, I defined requirements and prepared mockups and UX flows for new features.
+
+</TimelineItem>
+
+<TimelineItem>
+
+### 2009 – 2015 · Technical Writer → Lead Technical Communicator, SoftServe
+
+I started my career documenting clinical, financial, and scheduling software for home health and hospice care. I wrote user guides, online help, release notes, and video tutorials, and designed quick-reference guides for nurses in the field. As Lead Technical Communicator, I planned the documentation for every quarterly release, coached the team, and improved our style guides and processes.
+
+</TimelineItem>
+
+<TimelineItem>
+
+### 2012 · M.A. in Applied Linguistics, Lviv National Polytechnic University
+
+My linguistics background shaped how I think about terminology, structure, and clarity. I earned a B.A. in Philology in 2009 and an M.A. in Applied Linguistics in 2012, and completed the Society for Technical Communication's TechComm 201 certificate program the same year.
+
+</TimelineItem>
+
+</Timeline>
+
+## Skills and tools
+
+These are the skills and tools I use most. Select a group to see them.
+
+<SkillGrid>
+
+<SkillGroup icon="/img/icons/workflow.svg">
+
+### AI workflows
+
+The AI tools I build workflows with, and how I keep their output reliable:
+
+- ChatGPT and custom GPTs
+- Gemini and Gems
+- Claude, Claude Skills, and Claude Code
+- Cursor
+- GitHub Copilot
+- NotebookLM
+- Prompts and instructions for LLMs
+- AI output verification
+
+</SkillGroup>
+
+<SkillGroup icon="/img/icons/ai-head.svg">
+
+### AI-ready content
+
+How I make docs work for AI search and agents, not only for people:
+
+- Chunking and self-contained sections
+- Metadata for retrieval
+- RAG search testing
+- llms.txt
+
+</SkillGroup>
+
+<SkillGroup icon="/img/icons/git-branch.svg">
+
+### Docs-as-code
+
+The tools I use to write, review, and publish docs like code:
+
+- Git, GitHub, and GitLab
+- Pull requests and reviews
+- GitHub Actions
+- Markdown, YAML, and JSON
+- Docusaurus and Jekyll
+- Vale
+- VS Code
+
+</SkillGroup>
+
+<SkillGroup icon="/img/icons/api-code.svg">
+
+### API and developer docs
+
+The developer content I write and maintain:
+
+- REST API documentation
+- OpenAPI and Swagger
+- Postman
+- API style guides
+- Data feeds and webhooks
+- Integration guides
+- Release notes
+
+</SkillGroup>
+
+<SkillGroup icon="/img/icons/layout-grid.svg">
+
+### Information architecture
+
+How I structure content so readers can find it:
+
+- Taxonomy and content modeling
+- Metadata and YAML front matter
+- Topic-based authoring
+- Content reuse
+- Single source of truth
+- Knowledge bases
+- MadCap Flare
+- Contentful
+
+</SkillGroup>
+
+<SkillGroup icon="/img/icons/book-open.svg">
+
+### Content standards
+
+What keeps docs consistent and useful:
+
+- Style guides
+- UI text guidelines
+- Terminology
+- Templates
+- Peer review
+- Page traffic and user feedback analysis
+- Screenshots and how-to videos (Snagit, Camtasia)
+
+</SkillGroup>
+
+<SkillGroup icon="/img/icons/users.svg">
+
+### Collaboration and leadership
+
+How I work with people and teams:
+
+- SME interviews
+- Product, Engineering, and UX partnerships
+- Design and UI text reviews in Figma
+- Team leadership and mentoring
+- Agile and Scrum
+- Jira and Confluence
+
+</SkillGroup>
+
+<SkillGroup icon="/img/icons/languages.svg">
+
+### Localization and languages
+
+How I work across languages, and the languages I speak:
+
+- Translation review and website localization
+- Glossaries
+- Transifex
+- English (advanced, C1)
+- Spanish (intermediate, B2)
+- Ukrainian (native)
+- Catalan (elementary, A2)
+- German (elementary, A2)
+- Polish (elementary, A2)
+
+</SkillGroup>
+
+</SkillGrid>
+
+<CallToAction>
+
+## Let's work together
+
+I'm open to new challenges, and I'd love to use AI to take docs and doc automation to the next level.
+
+Reach out on [LinkedIn](https://www.linkedin.com/in/anna-korolivska-marchenko/) or see my work on [GitHub](https://github.com/ankap18).
+
+</CallToAction>

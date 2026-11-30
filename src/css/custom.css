@@ -162,6 +162,23 @@ h2 {
   display: none;
 }
 
+/* ---------- Image size and border suffixes ----------
+   Add a suffix to an image path in Markdown to style only that image:
+   - #width-80         shows the image at 80% of the content width
+   - #border           adds a thin light gray border
+   - #width-80-border  does both
+   For example: ![Alt text](/img/example.png#width-80-border).
+   A URL can only have one #, so combine the options in one suffix.
+   Images without a suffix keep their normal size and no border. */
+.markdown img[src*='#width-80'] {
+  width: 80%;
+}
+
+.markdown img[src$='#border'],
+.markdown img[src$='-border'] {
+  border: 1px solid var(--ifm-color-emphasis-300);
+}
+
 /* ---------- Image lightbox ----------
    Click-to-enlarge for content images, from
    src/clientModules/imageLightbox.js. The enlarged image sits on a panel in
@@ -344,6 +361,12 @@ orama-search-button[id^='orama-ui'].DocSearch-Button {
   letter-spacing: 0.06em;
 }
 
+/* More space between the top-level sections (Welcome, Portfolio, and so on),
+   so each section reads as its own group. Infima's default is 0.25rem. */
+.theme-doc-sidebar-item-category-level-1:not(:first-child) {
+  margin-top: 0.9rem;
+}
+
 /* Top-level section icons. Each top-level category gets
    `className: 'sidebar-icon sidebar-icon--<name>'` in sidebars.js. The icon is
    a mask filled with currentColor, so it follows the label color in both
@@ -504,10 +527,111 @@ orama-search-button[id^='orama-ui'].DocSearch-Button {
   vertical-align: 0.15em;
 }
 
-/* ---------- Table of contents ---------- */
-.table-of-contents__link {
-  font-weight: 400;
+/* The TOC's own "Scroll to top" (src/theme/TOC) replaces the floating
+   back-to-top button. Only on wide screens with a TOC column: phones, and
+   pages without headings, keep the floating button. */
+@media (min-width: 997px) {
+  body:has(.theme-doc-toc-desktop) .theme-back-to-top-button {
+    display: none;
+  }
+}
+
+/* ---------- Table of contents ----------
+   A rail runs down the left of the list. Each link draws its own piece of
+   the rail as a left border, so the piece next to the active heading can
+   turn blue. Nested lists sit further right, and S-shaped curves (the
+   ::before and ::after of each nested list) join their rail to the parent's.
+   The curves are SVG masks filled with --toc-rail-color, so they follow the
+   theme. The title and "Scroll to top" come from src/theme/TOC. */
+.table-of-contents {
+  --toc-rail-width: 2px;
+  --toc-rail-color: var(--ifm-color-emphasis-200);
+  --toc-rail-active-color: var(--ifm-color-primary);
+  /* How far each level moves right, and the height of each curve */
+  --toc-indent: 14px;
+  --toc-curve-height: 10px;
+  padding: 0;
   font-size: 0.85rem;
+}
+
+/* The rail replaces Infima's single left border */
+.table-of-contents__left-border {
+  border-left: 0;
+}
+
+.table-of-contents ul {
+  position: relative;
+  margin: 0 0 0 var(--toc-indent);
+  padding: var(--toc-curve-height) 0;
+}
+
+.table-of-contents li {
+  margin: 0;
+}
+
+.table-of-contents__link {
+  display: block;
+  padding: 0.3rem 0 0.3rem 0.9rem;
+  border-left: var(--toc-rail-width) solid var(--toc-rail-color);
+  color: var(--ifm-color-emphasis-700);
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.table-of-contents__link:hover {
+  color: var(--ifm-color-primary);
+}
+
+/* The active heading and its parents: blue text and a blue rail */
+.table-of-contents li:has(.table-of-contents__link--active) > .table-of-contents__link,
+.table-of-contents__link--active {
+  color: var(--toc-rail-active-color);
+  border-left-color: var(--toc-rail-active-color);
+}
+
+/* Curves into and out of a nested list */
+.table-of-contents ul::before,
+.table-of-contents ul::after {
+  content: '';
+  position: absolute;
+  left: calc(-1 * var(--toc-indent));
+  width: calc(var(--toc-indent) + var(--toc-rail-width));
+  height: var(--toc-curve-height);
+  background-color: var(--toc-rail-color);
+  -webkit-mask: var(--toc-curve) center / 100% 100% no-repeat;
+  mask: var(--toc-curve) center / 100% 100% no-repeat;
+}
+
+.table-of-contents ul::before {
+  top: 0;
+  --toc-curve: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 10" preserveAspectRatio="none"><path d="M1 0C1 5 15 5 15 10" fill="none" stroke="black" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>');
+}
+
+.table-of-contents ul::after {
+  bottom: 0;
+  --toc-curve: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 10" preserveAspectRatio="none"><path d="M15 0C15 5 1 5 1 10" fill="none" stroke="black" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>');
+}
+
+/* The curve into a nested list turns blue when its parent and its first
+   item are both active, so the blue rail stays unbroken */
+.table-of-contents ul:has(> li:first-child > .table-of-contents__link--active)::before {
+  background-color: var(--toc-rail-active-color);
+}
+
+/* The top-level list starts at the left edge and needs no curves */
+ul.table-of-contents {
+  margin-left: 0;
+  padding: 0;
+}
+
+ul.table-of-contents::before,
+ul.table-of-contents::after,
+ul.table-of-contents > li:last-child > ul::after {
+  display: none;
+}
+
+ul.table-of-contents > li:last-child > ul {
+  padding-bottom: 0;
 }
 
 /* ---------- Content width ----------
@@ -549,16 +673,22 @@ orama-search-button[id^='orama-ui'].DocSearch-Button {
   /* One color for the outer border, the header line and the row dividers.
      Light mode needs a darker gray than the API table's to stay visible. */
   --table-border-color: var(--ifm-color-emphasis-300);
-  /* One gray for the header row and the striped rows */
+  /* Gray for the striped rows */
   --table-tint: var(--ifm-color-emphasis-100);
+  /* Light mode: the header row gets a tint of the brand blue, so it reads
+     apart from the gray stripes. 18% keeps it darker than the details box
+     (#e9eff5, about 10%), so it doesn't blend into it. */
+  --table-header-tint: color-mix(in srgb, var(--ifm-color-primary) 18%, white);
   width: fit-content;
   max-width: 100%;
   border: 1px solid var(--table-border-color);
   border-radius: var(--ifm-card-border-radius, 0.5rem);
   border-collapse: separate;
   border-spacing: 0;
-  /* Page color, so tables inside tinted <details> boxes still read as cards */
-  background: var(--ifm-background-color);
+  /* Page color, so tables inside tinted <details> boxes still read as cards.
+     Light mode uses the surface color, because Infima's light
+     --ifm-background-color is transparent and the box tint showed through. */
+  background: var(--ifm-background-surface-color);
 }
 
 /* Dark mode: the API table's border gray already reads well. Infima's
@@ -567,10 +697,16 @@ orama-search-button[id^='orama-ui'].DocSearch-Button {
 [data-theme='dark'] .markdown table:not([class]) {
   --table-border-color: var(--ifm-color-emphasis-200);
   --table-tint: #27292d;
+  /* Dark mode: the header row is navy, the same as the boxes in the
+     team-flow diagram (--dg-card-fill and --dg-card-border) */
+  --table-header-tint: #1f2f47;
+  --table-header-line: #3a5578;
+  /* Dark surface (#242526) is lighter than the page, so use the page color */
+  background: var(--ifm-background-color);
 }
 
 .markdown table:not([class]) thead {
-  background: var(--table-tint);
+  background: var(--table-header-tint);
 }
 
 /* Turn off Infima's cell borders and its own stripes, which also color the
@@ -604,7 +740,7 @@ orama-search-button[id^='orama-ui'].DocSearch-Button {
   border-bottom-right-radius: var(--table-inner-radius);
 }
 
-/* Striped rows: every second body row gets the header's gray, so the first
+/* Striped rows: every second body row gets the gray tint, so the first
    row under the header stays plain and the two never merge. */
 .markdown table:not([class]) tbody tr:nth-child(2n) {
   background: var(--table-tint);
@@ -621,7 +757,8 @@ orama-search-button[id^='orama-ui'].DocSearch-Button {
 .markdown table:not([class]) th {
   font-size: inherit;
   font-weight: var(--ifm-font-weight-bold);
-  border-bottom: 1px solid var(--table-border-color);
+  /* Light mode has no --table-header-line, so it falls back to the border */
+  border-bottom: 1px solid var(--table-header-line, var(--table-border-color));
 }
 
 .markdown table:not([class]) tbody tr + tr td {

@@ -9,7 +9,7 @@ Vale
 GitHub
 YAML
 (?i)ankap
-agentic
+[Aa]gentic
 [Cc]hatbots?
 Dachary
 Korolivska
@@ -21,7 +21,11 @@ Vertiv
 # Companies and products
 Anthropic
 Atlassian
+Claude
 Dependabot
+Jira
+Kanban
+MCP
 Milvus
 Pinecone
 Pinterest
@@ -38,6 +42,13 @@ gpt-oss
 MadCap
 pgvector
 webpack
+Ocado
+DataClarity
+SoftServe
+Contentful
+Figma
+Snagit
+Camtasia
 
 # Terms and code names
 NDAs
@@ -59,6 +70,12 @@ evals
 frontmatter
 prepending
 reranking
+GPTs
+LLMs
+llms\.txt
+
+# Design terms
+[Mm]ockups?
 
 # Business and collaboration terms
 [Bb]attlecards?
