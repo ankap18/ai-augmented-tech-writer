@@ -7,6 +7,8 @@
 //
 // To turn it off for one image, add #no-zoom to the image path in Markdown:
 // ![Alt text](/img/example.png#no-zoom)
+// To turn it off for every image in a component, give a wrapper element the
+// data-no-zoom attribute.
 //
 // With a light and a dark version of an image (#gh-light-mode-only and
 // #gh-dark-mode-only), only the visible one can be clicked, so the lightbox
@@ -21,8 +23,15 @@ let dialog;
 let dialogImg;
 let trigger;
 
+// Images inside links or buttons already do something on click. Components
+// can opt a whole area out with a data-no-zoom attribute, as the About me
+// principle cards do for their decorative icons.
 function isZoomable(img) {
-  return img.matches(SELECTOR) && !img.closest('a') && !img.getAttribute('src')?.endsWith('#no-zoom');
+  return (
+    img.matches(SELECTOR) &&
+    !img.closest('a, button, [data-no-zoom]') &&
+    !img.getAttribute('src')?.endsWith('#no-zoom')
+  );
 }
 
 function isVector(src) {

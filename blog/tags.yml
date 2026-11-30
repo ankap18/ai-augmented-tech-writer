@@ -36,3 +36,8 @@ n8n:
   label: n8n
   permalink: /n8n
   description: Workflow automation with n8n
+
+jira:
+  label: Jira
+  permalink: /jira
+  description: Task tracking with Jira

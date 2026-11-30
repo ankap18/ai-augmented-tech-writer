@@ -7,6 +7,14 @@ description: Significant updates to the AI-Augmented Tech Writer website.
 
 Significant updates to the website, newest first.
 
+## November 30, 2026
+
+- Redesigned the **About me** page as a quick reference, with interactive sections for my principles, career path, and skills, and added my languages, education, and recent AI work.
+- Added a **Jira with Claude** page to **AI and docs**, still in progress, about connecting Claude to Jira with the Atlassian MCP server.
+- Restyled the **On this page** column with a rail that highlights the current heading and its parents, and added a **Scroll to top** link below it.
+- Added more space between the top-level sidebar sections, and options to set an image's width or give it a border.
+- Removed code import lines from the Markdown copies of pages that AI tools read, so the copies contain only the page text.
+
 ## November 23, 2026
 
 - Rewrote the Synonyms API sample to follow current API design practices, with an **API reference** page that covers request conventions, pagination, errors, and rate limits, and errors in the standard Problem Details format (RFC 9457). Claude recommended adding an **Expand a search query** endpoint, so the sample shows how an app uses synonyms at search time, not only how it stores them.
