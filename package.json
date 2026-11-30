@@ -52,5 +52,15 @@
   },
   "engines": {
     "node": ">=20.0"
+  },
+  "overrides": {
+    "docusaurus-plugin-llms": {
+      "yaml": "^2.8.3",
+      "minimatch": "^9.0.9"
+    },
+    "openapi-to-postmanv2": {
+      "js-yaml": "$js-yaml"
+    },
+    "yaml@^1.10.0": "^1.10.3"
   }
 }
