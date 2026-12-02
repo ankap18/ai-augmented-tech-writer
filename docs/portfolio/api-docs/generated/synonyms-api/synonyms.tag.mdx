@@ -31,6 +31,7 @@ The API follows these conventions:
 
 - **Authentication**: every request must include an API key or access token in the `Authorization` header. For details, see [Authentication](/docs/portfolio/api-docs/authentication).
 - **Format**: the API accepts and returns JSON. Requests that have a body must include the `Content-Type: application/json` header.
+- **Synonym sets**: every entry belongs to a synonym set. If a request doesn't specify a set, the API uses the `default` set.
 - **IDs**: the API generates entry IDs in the format `syn_` followed by a 26-character [ULID](https://github.com/ulid/spec), for example, `syn_01hx4k9mzqe8f3b7n2p6r0wc5t`.
 - **Timestamps**: timestamps use the ISO 8601 format in UTC, for example, `2025-03-15T10:22:00Z`.
 
@@ -47,11 +48,24 @@ Each response contains a `pagination` object with the current `page`, the `page_
 
 The API has the following endpoints:
 
-```mdx-code-block
 import EndpointTable from '@site/src/components/EndpointTable';
 
-<EndpointTable />
-```
+{/* The site renders the table from the spec and ignores this Markdown copy.
+    It's only for the .md copy that docusaurus-plugin-llms makes, which keeps
+    a component's children but can't render the component. The api-endpoints
+    plugin warns at build time if a spec operation is missing here. */}
+<EndpointTable>
+
+| Method | Path | Operation |
+|---|---|---|
+| `POST` | `/synonyms` | [Create a synonym entry](https://ankap18.github.io/ai-augmented-tech-writer/docs/portfolio/api-docs/generated/synonyms-api/create-synonym) |
+| `GET` | `/synonyms` | [List synonym entries](https://ankap18.github.io/ai-augmented-tech-writer/docs/portfolio/api-docs/generated/synonyms-api/list-synonyms) |
+| `GET` | `/synonyms/{id}` | [Get a synonym entry](https://ankap18.github.io/ai-augmented-tech-writer/docs/portfolio/api-docs/generated/synonyms-api/get-synonym) |
+| `PUT` | `/synonyms/{id}` | [Update a synonym entry](https://ankap18.github.io/ai-augmented-tech-writer/docs/portfolio/api-docs/generated/synonyms-api/update-synonym) |
+| `DELETE` | `/synonyms/{id}` | [Delete a synonym entry](https://ankap18.github.io/ai-augmented-tech-writer/docs/portfolio/api-docs/generated/synonyms-api/delete-synonym) |
+| `GET` | `/expansions` | [Expand a search query](https://ankap18.github.io/ai-augmented-tech-writer/docs/portfolio/api-docs/generated/synonyms-api/expand-query) |
+
+</EndpointTable>
 
 ## Errors
 
@@ -88,7 +102,7 @@ Each status code has one problem type. Each problem type URI starts with `https:
 | `401 Unauthorized` | `unauthorized` | The API key or access token is missing, malformed, or expired. |
 | `403 Forbidden` | `forbidden` | The API key or access token is valid but doesn't have permission for the operation. |
 | `404 Not Found` | `not-found` | The synonym entry doesn't exist. |
-| `409 Conflict` | `conflict` | An entry with the same `term` already exists. |
+| `409 Conflict` | `conflict` | Another entry in the same synonym set already has this `term`. |
 | `422 Unprocessable Entity` | `validation-failed` | The request is well-formed but fails validation, for example, `synonyms` is empty. |
 | `429 Too Many Requests` | `rate-limited` | The client exceeded the rate limit. |
 | `500 Internal Server Error` | `internal-error` | The server encountered an unexpected error. |

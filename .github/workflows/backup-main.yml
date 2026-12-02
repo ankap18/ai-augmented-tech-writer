@@ -1,0 +1,41 @@
+# The workflow's display name, shown in the Actions tab.
+name: Back up main
+
+# TRIGGERS: what makes this workflow start.
+on:
+  # Run whenever code is pushed (this includes merged PRs)...
+  push:
+    # ...but only if the push is to the main branch.
+    branches:
+      - main
+  # Adds a "Run workflow" button in the Actions tab for manual backups.
+  workflow_dispatch:
+
+# PERMISSIONS: what this workflow's token is allowed to do.
+permissions:
+  # Create and push tags (a tag is written to the repository's contents).
+  contents: write
+
+jobs:
+  # The only job: put a dated backup tag on the commit that was just pushed.
+  tag:
+    # The type of machine GitHub starts for this job (a fresh, empty Linux VM).
+    runs-on: ubuntu-latest
+    steps:
+      # Download your repository's code onto the VM.
+      # Only the latest commit is needed, because the tag points at it.
+      - uses: actions/checkout@v6
+
+      # Create the tag and push it to GitHub.
+      - name: Tag the commit as a backup
+        run: |
+          # Build a name like backup/main-20261130-142501 (UTC time),
+          # so several merges on the same day still get separate tags.
+          TAG="backup/main-$(date -u +%Y%m%d-%H%M%S)"
+          # Point the tag at the commit that triggered this run.
+          git tag "$TAG" "$GITHUB_SHA"
+          # Publish the tag. Tags pushed with GITHUB_TOKEN don't start
+          # other workflows, so this can't trigger a deploy or a loop.
+          git push origin "$TAG"
+          # Show the tag name on the run's summary page.
+          echo "Created backup tag: \`$TAG\`" >> "$GITHUB_STEP_SUMMARY"

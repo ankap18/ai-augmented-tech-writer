@@ -1,0 +1,48 @@
+/* A quiet card with the same faint blue tint and border as the site's
+   details boxes, so it reads as part of the page, not an ad. */
+.card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid color-mix(in srgb, var(--ifm-color-primary) 30%, var(--ifm-background-surface-color));
+  border-radius: var(--ifm-card-border-radius);
+  background: color-mix(in srgb, var(--ifm-color-primary) 6%, var(--ifm-background-surface-color));
+  /* Room for the sticky navbar when the byline link jumps here */
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 1rem);
+}
+
+.photo {
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 2px var(--ifm-color-primary);
+}
+
+.card p {
+  margin: 0;
+}
+
+.name {
+  font-weight: 600;
+}
+
+.title {
+  font-weight: 400;
+  color: var(--ifm-color-emphasis-700);
+}
+
+.bio {
+  margin-top: 0.15rem !important;
+  color: var(--ifm-color-emphasis-800);
+  font-size: 0.95rem;
+}
+
+.links {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.35rem !important;
+  font-size: 0.9rem;
+  font-weight: 500;
+}

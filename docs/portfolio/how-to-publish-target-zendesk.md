@@ -1,6 +1,6 @@
 ---
 title: Publishing from MadCap Flare to Zendesk
-sidebar_label: "'How-to' sample"
+sidebar_label: Flare to Zendesk how-to
 description: Review the internal workflow for publishing content from MadCap Flare to Zendesk.
 sidebar_custom_props:
   card_icon: img/icons/list-checks.svg

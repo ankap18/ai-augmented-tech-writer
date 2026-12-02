@@ -8,6 +8,8 @@ import styles from './styles.module.css';
 // same colored method labels as the sidebar. Each row links to the endpoint
 // page with the same label in the current sidebar category, and rows follow
 // the sidebar's order. Operations not in the sidebar go last, in spec order.
+// Children aren't rendered: they're a Markdown copy of the table for the
+// .md file that docusaurus-plugin-llms makes (see tag.mustache).
 export default function EndpointTable() {
   const {endpoints: specEndpoints} = usePluginData('api-endpoints');
   const items = useCurrentSidebarCategory().items;

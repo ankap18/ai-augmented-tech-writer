@@ -3,45 +3,74 @@
  * and scoped locally.
  */
 
+/* Split hero: the photo on the left and left-aligned text beside it, so the
+   hero is shorter and the feature cards show up in the first screen. */
 .heroBanner {
-  padding: 4rem 0;
-  text-align: center;
+  padding: 3rem 0 2.5rem;
+  text-align: left;
   position: relative;
   overflow: hidden;
 }
 
-@media screen and (max-width: 996px) {
-  .heroBanner {
-    padding: 2rem 1rem;
-  }
+.heroInner {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+}
+
+/* min-width: 0 lets the text column shrink instead of overflowing the row. */
+.heroText {
+  flex: 1;
+  min-width: 0;
+  max-width: 50rem;
 }
 
 .avatar {
+  flex: none;
   display: block;
-  margin: 0 auto 1.5rem;
   border-radius: 50%;
   object-fit: cover;
   box-shadow: 0 0 0 2px var(--ifm-color-primary);
 }
 
+/* Narrow screens: stack the photo above the text, still left-aligned. */
+@media screen and (max-width: 996px) {
+  .heroBanner {
+    padding: 2rem 1rem;
+  }
+
+  .heroInner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+
+  .avatar {
+    width: 120px;
+    height: 120px;
+  }
+}
+
 .tagline {
-  max-width: 40rem;
-  margin: 0 auto 0.75rem;
+  margin: 0 0 0.75rem;
   font-weight: 600;
   line-height: 1.35;
 }
 
+.nowrap {
+  white-space: nowrap;
+}
+
 .postscript {
-  max-width: 40rem;
-  margin: 0 auto 2rem;
+  margin: 0 0 1.5rem;
   font-size: 0.95rem;
   font-style: italic;
   color: var(--ifm-color-emphasis-600);
 }
 
 .subline {
-  max-width: 40rem;
-  margin: 0 auto 1rem;
+  max-width: 44rem;
+  margin: 0 0 1rem;
   font-size: 1.1rem;
   color: var(--ifm-color-emphasis-700);
 }
@@ -61,7 +90,20 @@
   flex-wrap: wrap;
   gap: 1rem;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
+}
+
+.aboutLink {
+  font-weight: 600;
+}
+
+.aboutLink span {
+  display: inline-block;
+  transition: transform var(--ifm-transition-fast) ease;
+}
+
+.aboutLink:hover span {
+  transform: translateX(3px);
 }
 
 /* Uppercase in CSS only: screen readers and crawlers still get normal case. */

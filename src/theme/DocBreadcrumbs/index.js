@@ -9,7 +9,9 @@ export default function DocBreadcrumbsWrapper(props) {
   return (
     <div className={styles.row}>
       <DocBreadcrumbs {...props} />
-      <CopyForLLM />
+      <div className={styles.action}>
+        <CopyForLLM />
+      </div>
     </div>
   );
 }

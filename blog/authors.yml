@@ -2,8 +2,10 @@ annako:
   name: Anna Korolivska
   title: Senior Technical Writer
   url: https://www.linkedin.com/in/anna-korolivska-marchenko/
-  image_url: https://avatars.githubusercontent.com/u/107699526?s=400&u=a11302faadc1a63b3225ee4b06f2f4a63f63b3c5&v=4
-  page: true
+  # The same photo as the homepage. Shown in the "About the author" card.
+  image_url: /img/anna-korolivska.jpg
+  # No author page: I'm the only author, and About me covers it.
+  page: false
   socials:
     linkedin: https://www.linkedin.com/in/anna-korolivska-marchenko/
     github: ankap18

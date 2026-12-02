@@ -140,7 +140,14 @@ const config = {
   plugins: [
     oramaSearch,
     // Spec operations for <EndpointTable /> on the API reference page
-    [apiEndpoints, {specPath: 'static/synonyms-api.yaml'}],
+    [
+      apiEndpoints,
+      {
+        specPath: 'static/synonyms-api.yaml',
+        tableFile:
+          'docs/portfolio/api-docs/generated/synonyms-api/synonyms.tag.mdx',
+      },
+    ],
     function webpackNodeCorePolyfills() {
       return {
         name: 'webpack-node-core-polyfills',
@@ -189,12 +196,22 @@ const config = {
         rootContent:
           'The site is built with Docusaurus. Pages under Portfolio are writing samples that follow the Google developer documentation style guide. Other pages are first-person notes.',
         // Generated API endpoint pages come from the OpenAPI spec, not my
-        // writing, so they stay out (Vale skips them too).
-        ignoreFiles: ['**/api-docs/generated/**', '**/_docusaurus-examples/**'],
+        // writing, so they stay out (Vale skips them too). The info page only
+        // redirects. The tag page (Synonyms API reference) is prose, so it
+        // stays in.
+        ignoreFiles: [
+          '**/api-docs/generated/**/*.api.mdx',
+          '**/api-docs/generated/**/*.info.mdx',
+          '**/_docusaurus-examples/**',
+        ],
         // Same order as the sidebar: one pattern per doc, taken from
         // sidebars.js. Pages that aren't in the sidebar, such as blog posts,
         // come last.
-        includeOrder: sidebarDocIds(sidebars.tutorialSidebar).map(
+        // Portfolio first, like the navbar.
+        includeOrder: [
+          ...sidebarDocIds(sidebars.portfolioSidebar),
+          ...sidebarDocIds(sidebars.tutorialSidebar),
+        ].map(
           (id) => `${id}.md*`,
         ),
         generateMarkdownFiles: true,
@@ -338,61 +355,61 @@ const config = {
           srcDark: 'img/ai-head-black.svg',
         },
         items: [
+          // Each docSidebar item is underlined on every page of its sidebar.
+          {
+            type: 'docSidebar',
+            sidebarId: 'portfolioSidebar',
+            position: 'left',
+            label: 'Portfolio',
+          },
           {
             type: 'docSidebar',
             sidebarId: 'tutorialSidebar',
             position: 'left',
-            label: 'Docs',
+            // First-person notes (Welcome, AI and docs, Docs craft), as
+            // opposed to the Portfolio samples. URLs stay under /docs/.
+            label: 'Notes',
           },
           {
             to: '/blog',
             label: 'Blog',
             position: 'left',
           },
-          
+          // A plain link, not type: 'doc': a doc item counts as active on
+          // every page of its sidebar, so About me would light up on all
+          // Docs pages.
+          {
+            to: '/docs/intro/intro-about-me',
+            label: 'About me',
+            position: 'right',
+          },
+          // Icon-only link. The icon is drawn in custom.css
+          // (.header-github-link) with the same SVG as the footer.
           {
             href: 'https://github.com/ankap18/ai-augmented-tech-writer',
-            label: 'GitHub',
             position: 'right',
+            className: 'header-github-link',
+            'aria-label': 'GitHub repository',
+            title: 'GitHub repository',
           },
         ],
       },
       footer: {
         style: 'dark',
+        // A flat list (no titles) renders as one inline row with separators
         links: [
+          { label: 'About me', to: '/docs/intro/intro-about-me' },
+          { label: 'Portfolio', to: '/docs/portfolio/about-portfolio' },
+          { label: 'About site', to: '/docs/intro' },
+          { label: 'Changelog', to: '/changelog' },
+          { label: 'Privacy', to: '/privacy' },
           {
-            title: 'Explore',
-            items: [
-              {
-                label: 'About me',
-                to: '/docs/intro/intro-about-me',
-              },
-              {
-                label: 'Portfolio',
-                to: '/docs/portfolio/about-portfolio',
-              },
-              {
-                label: 'About site',
-                to: '/docs/intro',
-              },
-            ],
-          },
-          {
-            title: 'More',
-            items: [
-              {
-                label: 'Changelog',
-                to: '/changelog',
-              },
-              {
-                label: 'Privacy',
-                to: '/privacy',
-              },
-              {
-                label: 'GitHub',
-                href: 'https://github.com/ankap18',
-              },
-            ],
+            // Icon-only links in one item, so no separator sits between them.
+            // Icons are drawn in custom.css (.footer-icon)
+            html: [
+              '<a class="footer__link-item footer-icon footer-linkedin" href="https://www.linkedin.com/in/anna-korolivska-marchenko/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" title="LinkedIn profile"></a>',
+              '<a class="footer__link-item footer-icon footer-github" href="https://github.com/ankap18" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" title="GitHub profile"></a>',
+            ].join(''),
           },
         ],
         copyright: `© ${new Date().getFullYear()} Anna Korolivska. Built with Docusaurus.`,
