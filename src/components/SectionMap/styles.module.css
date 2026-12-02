@@ -1,0 +1,363 @@
+/* ---------- Section map ----------
+   A left-to-right tree. Each child <li> draws its own connector pieces:
+   ::before is the short stub into its node, and ::after is its piece of the
+   vertical bus shared with its siblings. The first and last child round the
+   bus ends into their stubs. Each child list's ::before joins the bus to the
+   parent node. When the map is narrow, the tree turns vertical. */
+
+.map {
+  --line: var(--ifm-color-emphasis-500);
+  --line-active: var(--ifm-color-primary);
+  --line-width: 1.5px;
+  --gap: 1.5rem; /* stub length, and the gap from a node to the bus */
+  --r: 8px; /* corner radius where the bus turns into a stub */
+  container-type: inline-size;
+  margin: 1.5rem 0 2.5rem;
+}
+
+.tree,
+.children,
+.chips {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.branch {
+  display: flex;
+  align-items: center;
+}
+
+/* The map sits in page content, which spaces list items apart and draws a
+   link underline as a bottom border on links in lists. Undo both here: the
+   bus must run unbroken. The doubled classes outrank `.markdown li + li` and
+   `.markdown li a`. Nodes and chips are links with a border of their own, so
+   their bottom border is redrawn from --border, matching the other sides. */
+.map .tree li {
+  margin: 0;
+}
+
+.map .tree li a {
+  border-bottom: var(--border, 0px) solid;
+  border-bottom-color: var(--border-color, transparent);
+}
+
+.children {
+  position: relative;
+  margin-left: var(--gap);
+}
+
+/* From the parent node to the bus */
+.children::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: calc(-1 * var(--gap));
+  width: var(--gap);
+  border-top: var(--line-width) solid var(--line);
+}
+
+.children > .branch {
+  position: relative;
+  padding: 0.3rem 0 0.3rem var(--gap);
+}
+
+.children > .branch::before,
+.children > .branch::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  border-color: var(--line);
+  border-style: solid;
+  border-width: 0;
+  transition: border-color var(--ifm-transition-fast) ease;
+}
+
+/* Stub */
+.children > .branch::before {
+  top: 50%;
+  width: var(--gap);
+  border-top-width: var(--line-width);
+}
+
+/* Bus */
+.children > .branch::after {
+  top: 0;
+  bottom: 0;
+  border-left-width: var(--line-width);
+}
+
+/* First child: the bus starts with a rounded corner ╭ */
+.children > .branch:first-child::before {
+  height: var(--r);
+  border-left-width: var(--line-width);
+  border-top-left-radius: var(--r);
+}
+
+.children > .branch:first-child::after {
+  top: calc(50% + var(--r));
+}
+
+/* Last child: the bus ends with a rounded corner ╰ */
+.children > .branch:last-child::before {
+  top: auto;
+  bottom: 50%;
+  height: var(--r);
+  border-top-width: 0;
+  border-bottom-width: var(--line-width);
+  border-left-width: var(--line-width);
+  border-bottom-left-radius: var(--r);
+}
+
+.children > .branch:last-child::after {
+  bottom: calc(50% + var(--r));
+}
+
+/* Only child: a straight line, no bus */
+.children > .branch:only-child::before {
+  top: 50%;
+  bottom: auto;
+  height: 0;
+  border-width: var(--line-width) 0 0;
+  border-radius: 0;
+}
+
+.children > .branch:only-child::after {
+  display: none;
+}
+
+/* Hovering a node lights up the lines into it and out of it. */
+.children > .branch:has(> .node:hover)::before,
+.branch:has(> .node:hover) > .children::before,
+.branch:has(> .node:hover) > .children > .branch::before,
+.branch:has(> .node:hover) > .children > .branch::after {
+  border-color: var(--line-active);
+}
+
+/* ---------- Nodes ----------
+   Styled like the About me tiles: a gray border on the surface color, and a
+   light blue tint with a blue border on hover. */
+
+.node {
+  --border: 1px;
+  --border-color: var(--ifm-color-emphasis-500);
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.8rem;
+  border: var(--border) solid var(--border-color);
+  border-radius: var(--ifm-card-border-radius);
+  background: var(--ifm-background-surface-color);
+  color: inherit;
+  font-size: 0.9rem;
+  line-height: 1.3;
+  white-space: nowrap;
+  transition: border-color var(--ifm-transition-fast) ease,
+    background-color var(--ifm-transition-fast) ease;
+}
+
+a.node:hover,
+.card:hover {
+  --border-color: var(--ifm-color-primary);
+  background: color-mix(in srgb, var(--ifm-color-primary) 6%, var(--ifm-background-surface-color));
+  color: inherit;
+  text-decoration: none;
+}
+
+.node:focus-visible,
+.cardTitle:focus-visible,
+.chip:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.category {
+  font-weight: var(--ifm-font-weight-semibold);
+}
+
+/* First-level nodes share one width, so the next column lines up. */
+.level1 > .node {
+  min-width: 12rem;
+}
+
+/* The page count sits at the node's right edge. */
+.level1 > .node .count {
+  margin-left: auto;
+}
+
+/* The current page: filled blue, like a selected timeline year */
+.root {
+  --border-color: var(--ifm-color-primary);
+  background: var(--ifm-color-primary);
+  color: var(--ifm-background-surface-color);
+  font-weight: var(--ifm-font-weight-semibold);
+}
+
+.icon {
+  width: 1.1em;
+  height: 1.1em;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+[data-theme='dark'] .iconInvertDark {
+  filter: invert(1);
+}
+
+/* Page count: a small pill after the label */
+.count {
+  min-width: 1.4rem;
+  padding: 0 0.4rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ifm-color-primary) 12%, transparent);
+  color: var(--ifm-color-primary);
+  font-size: 0.72rem;
+  font-weight: var(--ifm-font-weight-semibold);
+  line-height: 1.4rem;
+  text-align: center;
+}
+
+.root .count {
+  background: color-mix(in srgb, var(--ifm-background-surface-color) 25%, transparent);
+  color: inherit;
+}
+
+/* ---------- Card nodes (a title plus chips) ---------- */
+
+.card {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+  white-space: normal;
+}
+
+.cardTitle {
+  --border: 0px; /* don't inherit the card's border */
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: inherit;
+  white-space: nowrap;
+}
+
+.cardTitle:hover {
+  color: var(--ifm-color-primary);
+  text-decoration: none;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  max-width: 11rem;
+}
+
+/* API methods use the same colors as the sidebar badges (custom.css). */
+.chip {
+  --api-method-color: var(--ifm-color-emphasis-700);
+  display: inline-block;
+  padding: 0.05rem 0.45rem;
+  --border: 1px;
+  --border-color: color-mix(in srgb, var(--api-method-color) 55%, transparent);
+  border: var(--border) solid var(--border-color);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--api-method-color) 10%, var(--ifm-background-surface-color));
+  color: var(--api-method-color);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  transition: background-color var(--ifm-transition-fast) ease;
+}
+
+.chip:hover {
+  background: color-mix(in srgb, var(--api-method-color) 22%, var(--ifm-background-surface-color));
+  color: var(--api-method-color);
+  text-decoration: none;
+}
+
+/* ---------- Narrow: a vertical tree ----------
+   Each level sits under its parent, a little to the right, and the bus runs
+   down from the parent node. Here a row holds its node and everything under
+   it, so the row's middle isn't the node's middle. Each node draws its own
+   ╰ connector (node::before), from the top of its row down to its middle,
+   so it always meets the node at its real middle. The row's ::after
+   continues the bus to the next sibling. */
+@container (max-width: 40rem) {
+  .map {
+    --gap: 1rem;
+  }
+
+  .branch {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .children {
+    margin-left: 1rem;
+  }
+
+  .children::before {
+    display: none;
+  }
+
+  .node {
+    white-space: normal;
+  }
+
+  .level1 > .node {
+    min-width: 0;
+  }
+
+  .children > .branch::before {
+    display: none;
+  }
+
+  .children > .branch:first-child::after {
+    top: 0;
+  }
+
+  .children > .branch:last-child::after {
+    display: none;
+  }
+
+  .children > .branch > .node {
+    position: relative;
+  }
+
+  /* Offsets include the row's 0.3rem top padding and the node's 1px border,
+     so the connector starts at the top-left corner of the row. */
+  .children > .branch > .node::before {
+    content: '';
+    position: absolute;
+    top: calc(-0.3rem - 1px);
+    bottom: 50%;
+    left: calc(-1 * var(--gap) - 1px);
+    width: var(--gap);
+    border: 0 solid var(--line);
+    border-width: 0 0 var(--line-width) var(--line-width);
+    border-bottom-left-radius: var(--r);
+    pointer-events: none;
+    transition: border-color var(--ifm-transition-fast) ease;
+  }
+
+  .children > .branch > .node:hover::before,
+  .branch:has(> .node:hover) > .children > .branch > .node::before {
+    border-color: var(--line-active);
+  }
+
+  .chips {
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .node,
+  .chip,
+  .children > .branch::before,
+  .children > .branch::after {
+    transition: none;
+  }
+}

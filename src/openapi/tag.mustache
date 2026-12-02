@@ -44,11 +44,24 @@ Each response contains a `pagination` object with the current `page`, the `page_
 
 The API has the following endpoints:
 
-```mdx-code-block
 import EndpointTable from '@site/src/components/EndpointTable';
 
-<EndpointTable />
-```
+{/* The site renders the table from the spec and ignores this Markdown copy.
+    It's only for the .md copy that docusaurus-plugin-llms makes, which keeps
+    a component's children but can't render the component. The api-endpoints
+    plugin warns at build time if a spec operation is missing here. */}
+<EndpointTable>
+
+| Method | Path | Operation |
+|---|---|---|
+| `POST` | `/synonyms` | [Create a synonym entry](https://ankap18.github.io/ai-augmented-tech-writer/docs/portfolio/api-docs/generated/synonyms-api/create-synonym) |
+| `GET` | `/synonyms` | [List synonym entries](https://ankap18.github.io/ai-augmented-tech-writer/docs/portfolio/api-docs/generated/synonyms-api/list-synonyms) |
+| `GET` | `/synonyms/{id}` | [Get a synonym entry](https://ankap18.github.io/ai-augmented-tech-writer/docs/portfolio/api-docs/generated/synonyms-api/get-synonym) |
+| `PUT` | `/synonyms/{id}` | [Update a synonym entry](https://ankap18.github.io/ai-augmented-tech-writer/docs/portfolio/api-docs/generated/synonyms-api/update-synonym) |
+| `DELETE` | `/synonyms/{id}` | [Delete a synonym entry](https://ankap18.github.io/ai-augmented-tech-writer/docs/portfolio/api-docs/generated/synonyms-api/delete-synonym) |
+| `GET` | `/expansions` | [Expand a search query](https://ankap18.github.io/ai-augmented-tech-writer/docs/portfolio/api-docs/generated/synonyms-api/expand-query) |
+
+</EndpointTable>
 
 ## Errors
 

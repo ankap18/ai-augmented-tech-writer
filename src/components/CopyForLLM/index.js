@@ -3,8 +3,12 @@ import {useLocation} from '@docusaurus/router';
 import styles from './styles.module.css';
 
 // Pages that docusaurus-plugin-llms doesn't create a .md copy for: generated
-// category index pages, and generated API pages (ignoreFiles in the config).
-const NO_MARKDOWN = [/\/docs\/category\//, /\/api-docs\/generated\//];
+// category index pages, and generated API pages (ignoreFiles in the config),
+// except the tag page, which is prose.
+const NO_MARKDOWN = [
+  /\/docs\/category\//,
+  /\/api-docs\/generated\/synonyms-api\/(?!synonyms\/?$)/,
+];
 
 function CopyIcon() {
   return (

@@ -26,32 +26,48 @@ const DESCRIPTION =
 function HomepageHeader() {
   return (
     <header className={clsx('hero', styles.heroBanner)}>
-      <div className="container">
+      {/* Split layout: photo on the left, left-aligned text beside it.
+          Stacks into one column on narrow screens (index.module.css). */}
+      <div className={clsx('container', styles.heroInner)}>
         {/* Name in the file name and alt text helps image search match the photo to you. */}
         <img
           src={useBaseUrl('/img/anna-korolivska.jpg')}
           alt="Anna Korolivska, senior technical writer"
           className={styles.avatar}
-          width={140}
-          height={140}
+          width={180}
+          height={180}
         />
-        <Heading as="h1" className="hero__title">
-          ANNA KOROLIVSKA
-        </Heading>
-        <p className={clsx('hero__subtitle', styles.tagline)}>{TAGLINE}</p>
-        <p className={styles.subline}>{SUBLINE}</p>
-        <p className={styles.postscript}>{POSTSCRIPT}</p>
-        <div className={styles.buttons}>
-          <Link
-            className="button button--primary button--lg"
-            to="/docs/portfolio/about-portfolio">
-            View portfolio
-          </Link>
-          <Link
-            className="button button--outline button--primary button--lg"
-            to="/blog">
-            Read the blog
-          </Link>
+        <div className={styles.heroText}>
+          <Heading as="h1" className="hero__title">
+            ANNA KOROLIVSKA
+          </Heading>
+          {/* Each phrase stays on one line, so the wrap never splits "AI-Assisted". */}
+          <p className={clsx('hero__subtitle', styles.tagline)}>
+            {TAGLINE.split(' | ').map((phrase, i) => (
+              <React.Fragment key={phrase}>
+                {i > 0 && ' | '}
+                <span className={styles.nowrap}>{phrase}</span>
+              </React.Fragment>
+            ))}
+          </p>
+          <p className={styles.subline}>{SUBLINE}</p>
+          <p className={styles.postscript}>{POSTSCRIPT}</p>
+          <div className={styles.buttons}>
+            <Link
+              className="button button--primary button--lg"
+              to="/docs/portfolio/about-portfolio">
+              View portfolio
+            </Link>
+            <Link
+              className="button button--outline button--primary button--lg"
+              to="/blog">
+              Read the blog
+            </Link>
+            {/* A quieter text link, so the two buttons stay the main choices. */}
+            <Link className={styles.aboutLink} to="/docs/intro/intro-about-me">
+              More about me <span aria-hidden="true">→</span>
+            </Link>
+          </div>
         </div>
       </div>
     </header>

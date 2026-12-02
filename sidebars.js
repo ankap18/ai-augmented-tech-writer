@@ -41,11 +41,71 @@ tutorialSidebar: [
 
     {
       type: 'category',
+      label: 'AI and docs',
+      className: 'sidebar-icon sidebar-icon--ai',
+      link: {type: 'doc', id: 'ai-stuff/about-ai-stuff'},
+      collapsible: true,
+      collapsed: true,
+      items: [
+        'ai-stuff/prompt-workflow-agent',
+        'ai-stuff/llms-txt',
+        {
+          type: 'category',
+          label: 'Chunking for RAG',
+          link: {type: 'doc', id: 'ai-stuff/docs-ai-can-read'},
+          customProps: {
+            card_icon: 'img/icons/ai-head.svg',
+            card_icon_invert_dark: true,
+          },
+          items: [
+            'ai-stuff/chunking-for-ai',
+            'ai-stuff/chunking-practical-guide',
+            'ai-stuff/checking-docs-with-afdocs',
+          ],
+        },
+        'ai-stuff/copilot-report-about-site',
+        'ai-stuff/jira-mcp-with-claude',
+      ],
+    },
+
+    {
+      type: 'category',
+      label: 'Docs craft',
+      className: 'sidebar-icon sidebar-icon--craft',
+      link: {type: 'doc', id: 'tw-stuff/about-tw-stuff'},
+      collapsible: true,
+      collapsed: true,
+      items: [
+        'tw-stuff/add-vale-linter',
+        {
+          type: 'category',
+          label: 'Cross-functional collaboration',
+          link: {type: 'doc', id: 'tw-stuff/collaboration/overview'},
+          customProps: {
+            card_icon: 'img/icons/workflow.svg',
+            card_icon_invert_dark: true,
+          },
+          items: [
+            'tw-stuff/collaboration/product-marketing',
+            'tw-stuff/collaboration/sales',
+            'tw-stuff/collaboration/support',
+          ],
+        },
+      ],
+    },
+  ],
+
+  // Portfolio has its own sidebar and its own navbar item, so the navbar
+  // underlines Portfolio, not Docs, on portfolio pages. It stays a category
+  // with a link: SectionMap and EndpointTable use useCurrentSidebarCategory().
+  portfolioSidebar: [
+    {
+      type: 'category',
       label: 'Portfolio',
       className: 'sidebar-icon sidebar-icon--portfolio',
       link: {type: 'doc', id: 'portfolio/about-portfolio'},
       collapsible: true,
-      collapsed: true, // Keeps the portfolio folder open by default
+      collapsed: false, // Its own sidebar, so keep it open
       items: [
       {
           type: 'category',
@@ -137,61 +197,6 @@ tutorialSidebar: [
         },
         'portfolio/how-to-publish-target-zendesk',
         'portfolio/external-links',
-      ],
-    },
-
-    {
-      type: 'category',
-      label: 'AI and docs',
-      className: 'sidebar-icon sidebar-icon--ai',
-      link: {type: 'doc', id: 'ai-stuff/about-ai-stuff'},
-      collapsible: true,
-      collapsed: true,
-      items: [
-        'ai-stuff/prompt-workflow-agent',
-        'ai-stuff/llms-txt',
-        {
-          type: 'category',
-          label: 'Chunking for RAG',
-          link: {type: 'doc', id: 'ai-stuff/docs-ai-can-read'},
-          customProps: {
-            card_icon: 'img/icons/ai-head.svg',
-            card_icon_invert_dark: true,
-          },
-          items: [
-            'ai-stuff/chunking-for-ai',
-            'ai-stuff/chunking-practical-guide',
-            'ai-stuff/checking-docs-with-afdocs',
-          ],
-        },
-        'ai-stuff/copilot-report-about-site',
-        'ai-stuff/jira-mcp-with-claude',
-      ],
-    },
-
-    {
-      type: 'category',
-      label: 'Docs craft',
-      className: 'sidebar-icon sidebar-icon--craft',
-      link: {type: 'doc', id: 'tw-stuff/about-tw-stuff'},
-      collapsible: true,
-      collapsed: true,
-      items: [
-        'tw-stuff/add-vale-linter',
-        {
-          type: 'category',
-          label: 'Cross-functional collaboration',
-          link: {type: 'doc', id: 'tw-stuff/collaboration/overview'},
-          customProps: {
-            card_icon: 'img/icons/workflow.svg',
-            card_icon_invert_dark: true,
-          },
-          items: [
-            'tw-stuff/collaboration/product-marketing',
-            'tw-stuff/collaboration/sales',
-            'tw-stuff/collaboration/support',
-          ],
-        },
       ],
     },
   ],

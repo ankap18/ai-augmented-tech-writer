@@ -22,16 +22,17 @@
   }
 }
 
-/* Same look as a top-level docs category label (see custom.css) */
+/* Same look as a top-level docs category label (see custom.css). It links
+   to the main blog page, so it turns blue on hover like other links. */
 .groupLabel {
   color: var(--ifm-font-color-base);
   text-transform: uppercase;
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.06em;
-  cursor: default;
 }
 
 .groupLabel:hover {
-  background: none;
+  color: var(--ifm-color-primary);
+  text-decoration: none;
 }

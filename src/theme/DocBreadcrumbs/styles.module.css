@@ -6,7 +6,9 @@
   gap: 0.5rem 1rem;
 }
 
-/* Keep the button on the right even when there are no breadcrumbs. */
-.row > :last-child {
+/* Keep the button on the right even when there are no breadcrumbs. The
+   wrapper always renders, so the breadcrumbs stay left when the button
+   is hidden (generated API pages and category pages). */
+.action {
   margin-left: auto;
 }

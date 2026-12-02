@@ -1,6 +1,7 @@
 import React from 'react';
 
-// Thin outline half-filled circle for the "system" color mode.
+// Thin outline monitor with the right half of its screen filled, for the
+// "system" color mode: the site follows the device's light or dark setting.
 export default function IconSystemColorMode(props) {
   return (
     <svg
@@ -13,8 +14,13 @@ export default function IconSystemColorMode(props) {
       strokeLinecap="round"
       strokeLinejoin="round"
       {...props}>
-      <circle cx="12" cy="12" r="8.5" />
-      <path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" stroke="none" />
+      <rect x="3" y="4" width="18" height="12.5" rx="1.5" />
+      <path
+        d="M12 4v12.5h7.5a1.5 1.5 0 0 0 1.5-1.5V5.5A1.5 1.5 0 0 0 19.5 4z"
+        fill="currentColor"
+        stroke="none"
+      />
+      <path d="M8.5 20h7M12 16.5V20" />
     </svg>
   );
 }

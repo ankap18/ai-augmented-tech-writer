@@ -7,6 +7,20 @@ description: Significant updates to the AI-Augmented Tech Writer website.
 
 Significant updates to the website, newest first.
 
+## December 2, 2026
+
+- Redesigned the homepage to use the full width, with my photo beside a left-aligned introduction, the portfolio cards on the first screen, and a **More about me** link.
+- Reorganized the top navigation bar. **Portfolio** is now the first item and has its own sidebar, **Docs** is renamed **Notes**, and **About me** and a GitHub icon sit on the right. The current section is underlined.
+- Replaced the color mode button with a menu of **Light**, **Dark**, and **System**, each with its own icon. **System** is the default.
+- Highlighted the current page in the sidebar with a light blue background, and aligned the first sidebar section with the breadcrumbs.
+- Added the short links `/portfolio` and `/docs/portfolio`, which open the "About my portfolio" page.
+- Simplified the blog for a single author: posts and the blog list no longer repeat an author block, each post shows "by Anna Korolivska" after the reading time, and that link opens a short author card at the end of the post. Removed the author pages, and the year in the blog sidebar now links to the main blog page.
+- Added a section map to the "About my portfolio" page that shows how the samples are organized, with a link to each section and page, and added a short introduction to each group of samples by type.
+- Made the "Synonyms API reference" page available as Markdown for AI tools, so its **Copy for LLM** button now works, and added a note that every synonym entry belongs to a synonym set.
+- Restyled the expandable boxes with a light blue background, rounded borders, and a stronger outline when a box is open, and made the footer more compact, with its links on one row and LinkedIn and GitHub icons.
+- Renamed the **'How-to' sample** page in the sidebar to **Flare to Zendesk how-to**.
+- Added a GitHub Actions workflow that tags each update to the main branch as a dated backup.
+
 ## November 30, 2026
 
 - Redesigned the **About me** page as a quick reference, with interactive sections for my principles, career path, and skills, and added my languages, education, and recent AI work.
