@@ -53,15 +53,13 @@ Each model works with one data type or with a set of data types. For example, a 
 <details>
 <summary>Embedding model types and examples</summary>
 
-The following table lists common model types. The examples are current as of 2026.
+These model types are common. The examples are current as of 2026.
 
-| Model type | Description and examples |
-|---|---|
-| **Text** | Converts sentences, paragraphs, or documents into vectors. Examples include OpenAI text-embedding-3, Cohere Embed, and Sentence-BERT. |
-| **Image** | Converts images into vectors. Examples include ResNet-based models. |
-| **Multimodal** | Converts text and images into vectors in a shared vector space. This makes cross-modal search possible, for example, a search for images with a text query. Examples include CLIP and ImageBind. |
-| **Code** | Converts source code into vectors. An example is CodeBERT. |
-| **Audio** | Converts speech or music into vectors. Examples include wav2vec 2.0 and CLAP. |
+- **Text**: converts sentences, paragraphs, or documents into vectors. Examples include OpenAI text-embedding-3, Cohere Embed, and Sentence-BERT.
+- **Image**: converts images into vectors. Examples include ResNet-based models.
+- **Multimodal**: converts text and images into vectors in a shared vector space. This makes cross-modal search possible, for example, a search for images with a text query. Examples include CLIP and ImageBind.
+- **Code**: converts source code into vectors. An example is CodeBERT.
+- **Audio**: converts speech or music into vectors. Examples include wav2vec 2.0 and CLAP.
 
 </details>
 
@@ -87,12 +85,12 @@ Use the metric that the documentation of your embedding model recommends.
 <details>
 <summary>Common similarity metrics</summary>
 
-| Metric | Description |
-|---|---|
-| **Cosine similarity** | Measures the angle between two vectors and ignores their length. Higher scores show greater similarity. It's the most common metric for text embeddings. |
-| **Euclidean distance (L2)** | Measures the straight-line distance between two vectors. Lower values show greater similarity. |
-| **Dot product** | Multiplies the matching numbers in two vectors and adds the results. It uses both the direction and the length of the vectors, and it's fast to calculate. If all vectors have a length of 1, it gives the same ranking as cosine similarity. |
-| **Hamming distance** | Counts the positions where two binary vectors are different. A binary vector contains only 0s and 1s, so it uses less memory. |
+These similarity metrics are common:
+
+- **Cosine similarity**: measures the angle between two vectors and ignores their length. Higher scores show greater similarity. It's the most common metric for text embeddings.
+- **Euclidean distance (L2)**: measures the straight-line distance between two vectors. Lower values show greater similarity.
+- **Dot product**: multiplies the matching numbers in two vectors and adds the results. It uses both the direction and the length of the vectors, and it's fast to calculate. If all vectors have a length of 1, it gives the same ranking as cosine similarity.
+- **Hamming distance**: counts the positions where two binary vectors are different. A binary vector contains only 0s and 1s, so it uses less memory.
 
 </details>
 
@@ -126,15 +124,15 @@ To find the exact nearest neighbors, the system must compare the query with ever
 Approximate nearest neighbor (ANN) search is faster. It compares the query with only some of the vectors. Its results aren't always the closest matches, but they're close enough for most use cases. Most vector databases use ANN search.
 
 <details>
-<summary>Common ANN methods and tools</summary>
+<summary>ANN methods and tools</summary>
 
-| Method or tool | Description |
-|---|---|
-| **HNSW** | Hierarchical Navigable Small World. Connects similar vectors in a graph with layers. It's fast and accurate, but uses more memory. Many vector databases use it by default. |
-| **IVF** | Inverted File Index. Puts similar vectors into clusters and searches only the closest clusters. It's fast, but can miss matches in other clusters. |
-| **LSH** | Locality-Sensitive Hashing. Puts similar vectors into the same groups, called buckets. It's very fast, but less accurate. |
-| **PQ** | Product Quantization. Stores a shorter, approximate version of each vector to use less memory. It's less accurate and is often used with IVF. |
-| **ScaNN** | Scalable Nearest Neighbors. A library from Google that combines compression and fast search. It works well on large datasets. |
+These ANN methods and tools are common:
+
+- **Hierarchical Navigable Small World (HNSW)**: connects similar vectors in a graph with layers. It's fast and accurate, but uses more memory. Many vector databases use it by default.
+- **Inverted File Index (IVF)**: puts similar vectors into clusters and searches only the closest clusters. It's fast, but can miss matches in other clusters.
+- **Locality-Sensitive Hashing (LSH)**: puts similar vectors into the same groups, called buckets. It's very fast, but less accurate.
+- **Product Quantization (PQ)**: stores a shorter, approximate version of each vector to use less memory. It's less accurate and is often used with IVF.
+- **Scalable Nearest Neighbors (ScaNN)**: a library from Google that combines compression and fast search. It works well on large datasets.
 
 </details>
 

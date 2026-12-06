@@ -7,6 +7,14 @@ description: Significant updates to the AI-Augmented Tech Writer website.
 
 Significant updates to the website, newest first.
 
+## December 6, 2026
+
+- Added a **What is MDX?** page to **Docs craft**, with notes on what MDX is, where it's used, how to write it, and the caveats that break builds.
+- Restyled tables with a blue frame, a light blue header row, gray stripes, and a blue highlight on the row under the pointer. The list of endpoints on the "Synonyms API reference" page now matches the other tables.
+- Replaced the tables in the expandable boxes on the vector search key concepts page with lists, so the model types, similarity metrics, and search methods are easier to read.
+- Expanded the **Welcome**, **AI and docs**, and **Docs craft** sections in the **Notes** sidebar by default.
+- Restyled the career path on the **About me** page with dotted lines that stop just short of each year.
+
 ## December 2, 2026
 
 - Redesigned the homepage to use the full width, with my photo beside a left-aligned introduction, the portfolio cards on the first screen, and a **More about me** link.

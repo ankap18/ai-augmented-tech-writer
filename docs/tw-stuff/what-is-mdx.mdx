@@ -1,0 +1,146 @@
+---
+title: What is MDX?
+sidebar_label: What is MDX?
+description: My notes on MDX — what it is, where it's used, how to write it, the MDX files on this site, and the caveats that break builds.
+sidebar_custom_props:
+  card_icon: img/icons/file-text.svg
+  card_icon_invert_dark: true
+keywords:
+  - MDX
+  - Markdown
+  - JSX
+  - Docusaurus
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+MDX is Markdown that can also contain JSX, the HTML-like syntax that React components use. You write a page in Markdown as usual, and wherever plain Markdown isn't enough, you drop in a component: tabs, cards, an interactive form, or an interactive API reference.
+
+I write all my notes on this site in Markdown, but some pages need more than text. These are my notes on how MDX works and what to watch for.
+
+## How MDX extends Markdown
+
+An MDX file is a Markdown file with three extras:
+
+- **Import and export** — you can import React components and JavaScript at the top of the file, and export values from it.
+- **JSX** — you can use components like HTML tags, such as `<Tabs>` or `<DocCardList />`, anywhere in the content.
+- **Expressions** — anything in curly braces is JavaScript, such as `{new Date().getFullYear()}`.
+
+A build tool compiles each MDX file into a React component, and the site renders that component as a page. That's why an MDX error doesn't show up as a broken paragraph — it stops the whole build.
+
+## Where MDX is used
+
+MDX is common in docs-as-code tools built on React:
+
+- **Docusaurus** — the framework this site runs on. It reads every `.md` and `.mdx` file as MDX by default.
+- **Next.js, Nextra, and Fumadocs** — React frameworks and docs themes for them.
+- **Astro and Gatsby** — static site generators with MDX plugins.
+- **Mintlify** — a hosted docs platform where you write pages in MDX.
+- **Storybook** — a tool for building UI components, with docs pages written in MDX.
+
+You'll usually find MDX where docs and a design system or product UI share the same components.
+
+## How to write MDX
+
+An MDX page has the same parts as a Markdown page: front matter and Markdown content. On top of that, it can have imports and components. Here's a short example:
+
+````mdx title="example.mdx"
+---
+title: Install the CLI
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+Install the CLI with your package manager.
+
+<Tabs>
+  <TabItem value="npm" label="npm">
+
+```bash
+npm install -g example-cli
+```
+
+  </TabItem>
+  <TabItem value="yarn" label="Yarn">
+
+```bash
+yarn global add example-cli
+```
+
+  </TabItem>
+</Tabs>
+````
+
+And here's what it renders as on this page:
+
+<Tabs>
+  <TabItem value="npm" label="npm">
+
+```bash
+npm install -g example-cli
+```
+
+  </TabItem>
+  <TabItem value="yarn" label="Yarn">
+
+```bash
+yarn global add example-cli
+```
+
+  </TabItem>
+</Tabs>
+
+When I write MDX, I follow these rules:
+
+- **Imports go after the front matter** — put them at the top of the content, before the first paragraph.
+- **Put block content on its own lines** — text on the same line as a tag, such as `<div>Text</div>`, renders inline, without a paragraph. Start the content on a new line to get paragraphs, lists, and code blocks.
+- **Close every tag** — write self-closing tags with a slash, such as `<br />`, `<img />`, and `<DocCardList />`.
+- **Use JSX attribute names** — write `className` instead of `class`, and pass `style` as an object, such as `style={{color: 'red'}}`.
+- **Write comments in curly braces** — use `{/* comment */}` instead of `<!-- comment -->`.
+
+## When to use `.mdx` instead of `.md`
+
+Docusaurus parses both `.md` and `.mdx` files as MDX, so the extension doesn't change how a page builds. On this site, I use the extension as a signal for people and editors:
+
+- **`.mdx`** — pages built around components, such as the About me page. The extension tells readers and editors to expect JSX.
+- **`.md`** — pages that are mostly text, even if they import one component, such as the section landing pages that show note cards with `DocCardList`.
+
+To parse `.md` files as plain Markdown instead, set `markdown.format: 'detect'` in `docusaurus.config.js`. Docusaurus then parses `.md` files as CommonMark and only `.mdx` files as MDX. On this site, that setting would break the landing pages, because CommonMark files can't import components.
+
+## MDX files on this site
+
+This site publishes 11 `.mdx` files. Three of them I wrote myself, including this page:
+
+- **`docs/intro/intro-about-me.mdx`** — the About me page. It imports `Hero`, `PrincipleCard`, `Timeline`, and other components from `src/components/AboutMe`.
+- **`src/pages/privacy.mdx`** — the Privacy page. It uses the `AnalyticsSettings` component, where readers turn Google Analytics on or off.
+- **`docs/tw-stuff/what-is-mdx.mdx`** — this page. It imports `Tabs` and `TabItem` for the example in [How to write MDX](#how-to-write-mdx).
+
+The other eight are the Synonyms API reference, in `docs/portfolio/api-docs/generated/synonyms-api/`. The OpenAPI docs plugin generates them from `static/synonyms-api.yaml`:
+
+- **`.api.mdx` files** — one page for each endpoint, such as `create-synonym.api.mdx`. Each one imports components like `MethodEndpoint` and `StatusCodes` from the plugin's theme.
+- **`synonyms-api.info.mdx`** — the API info page. It only redirects to the Authentication guide.
+- **`synonyms.tag.mdx`** — the API reference page, with the endpoint table.
+
+I don't edit the generated files by hand, because the next generation overwrites them. When the API changes, I change `static/synonyms-api.yaml` and generate the pages again.
+
+Four of my `.md` files use MDX too: the landing pages `about-ai-stuff.md`, `about-tw-stuff.md`, and `about-portfolio.md`, and `external-links.md`. They import components, which works because Docusaurus parses `.md` files as MDX.
+
+## Caveats
+
+MDX is stricter than Markdown. You can use AI to check your MDX files. These are the common errors:
+
+- **Curly braces in text** — MDX reads `{user_id}` or `{"name": "x"}` as JavaScript.
+- **Angle brackets in text** — MDX reads `<your-token>` or `<5 ms` as the start of a tag.
+- **Unclosed tags** — write `<br />`, not `<br>`.
+- **HTML comments** — write `{/* comment */}`, not `<!-- comment -->`.
+
+To fix curly braces and angle brackets, put the text in inline code, such as `` `{user_id}` ``, or escape the character, such as `\{`.
+
+## Learn more
+
+For the full syntax, see:
+
+- [What is MDX?](https://mdxjs.com/docs/what-is-mdx/) on the MDX site
+- [MDX and React](https://docusaurus.io/docs/markdown-features/react) in the Docusaurus docs

@@ -461,6 +461,18 @@ orama-search-button[id^='orama-ui'].DocSearch-Button {
   font-weight: 500;
 }
 
+/* The current page is a category (Welcome, AI and docs, and so on): the same
+   blue pill instead of Infima's gray. Infima puts the background on the
+   wrapper around the label and the chevron, so the pill covers both. */
+.menu__list-item-collapsible--active,
+.menu__list-item-collapsible--active:hover {
+  background: color-mix(in srgb, var(--ifm-color-primary) 12%, transparent);
+}
+
+.menu__list-item-collapsible--active > .menu__link--active {
+  color: var(--ifm-color-primary);
+}
+
 /* Items one step softer than the main text; the active page keeps the primary blue. */
 .menu {
   --ifm-menu-link-padding-vertical: 0.25rem;
@@ -792,52 +804,60 @@ ul.table-of-contents > li:last-child > ul {
   vertical-align: top;
 }
 
-/* Markdown tables: a card based on the API endpoint table
-   (src/components/EndpointTable). A rounded border, a tinted header row with
-   a line under it, and striped rows with row dividers instead of cell borders.
+/* Table colors, shared by Markdown tables below and the API endpoint table
+   (src/components/EndpointTable), so both look the same. */
+:root {
+  /* One mid blue for the frame and the line under the header: the brand
+     blue at 60%, so the lines frame the table without overpowering it */
+  --table-line-color: color-mix(in srgb, var(--ifm-color-primary) 60%, white);
+  --table-border-width: 1px;
+  /* Light mode: a pale tint of the brand blue for the header row. It's close
+     to an open details box (12%), but the mid blue frame keeps them apart. */
+  --table-header-tint: color-mix(in srgb, var(--ifm-color-primary) 12%, white);
+  /* Gray for the striped rows */
+  --table-tint: var(--ifm-color-emphasis-100);
+  /* Hovered row: a faint brand blue, so it shows on plain and striped rows
+     alike and stays lighter than the header (12%) */
+  --table-hover-tint: color-mix(in srgb, var(--ifm-color-primary) 10%, white);
+  /* Page color, so tables inside tinted <details> boxes still read as cards.
+     Light mode uses the surface color, because Infima's light
+     --ifm-background-color is transparent and the box tint showed through. */
+  --table-background: var(--ifm-background-surface-color);
+  /* Corner cells sit inside the frame, so their radius is its width smaller */
+  --table-inner-radius: calc(var(--ifm-card-border-radius, 0.5rem) - var(--table-border-width));
+}
+
+/* Dark mode: the lines are the theme's blue (#78a9ff) at 60% over the page
+   color, and the header row is navy, the same as the boxes in the team-flow
+   diagram (--dg-card-fill). Infima's dark emphasis-100 (#1c1e21) is almost
+   the page color (#1b1b1d), so the stripe is a lighter gray, a step below
+   the code block background (#2f3033). */
+[data-theme='dark'] {
+  --table-line-color: color-mix(in srgb, var(--ifm-color-primary) 60%, var(--ifm-background-color));
+  --table-header-tint: #1f2f47;
+  --table-tint: #27292d;
+  /* A dim blue between the page and the navy header */
+  --table-hover-tint: color-mix(in srgb, var(--ifm-color-primary) 12%, var(--ifm-background-color));
+  /* Dark surface (#242526) is lighter than the page, so use the page color */
+  --table-background: var(--ifm-background-color);
+}
+
+/* Markdown tables: a card with a 1px mid blue frame, a pale blue header row
+   with a matching mid blue line under it, and full-width gray stripes on
+   every second row, with no row dividers.
    :not([class]) matches plain Markdown tables only, so component tables such
-   as EndpointTable keep their own styles.
+   as EndpointTable keep their own rules (they use the same colors).
    Infima makes tables display:block so wide ones scroll sideways on phones.
    fit-content then shrinks the card to the columns, and rounded corners need
    border-collapse: separate. */
 .markdown table:not([class]) {
-  /* One color for the outer border, the header line and the row dividers.
-     Light mode needs a darker gray than the API table's to stay visible. */
-  --table-border-color: var(--ifm-color-emphasis-300);
-  /* Gray for the striped rows */
-  --table-tint: var(--ifm-color-emphasis-100);
-  /* Light mode: the header row gets a tint of the brand blue, so it reads
-     apart from the gray stripes. 18% keeps it darker than an open details
-     box (12%), so it doesn't blend into it. */
-  --table-header-tint: color-mix(in srgb, var(--ifm-color-primary) 18%, white);
   width: fit-content;
   max-width: 100%;
-  border: 1px solid var(--table-border-color);
+  border: var(--table-border-width) solid var(--table-line-color);
   border-radius: var(--ifm-card-border-radius, 0.5rem);
   border-collapse: separate;
   border-spacing: 0;
-  /* Page color, so tables inside tinted <details> boxes still read as cards.
-     Light mode uses the surface color, because Infima's light
-     --ifm-background-color is transparent and the box tint showed through. */
-  background: var(--ifm-background-surface-color);
-}
-
-/* Dark mode: the API table's border gray already reads well. Infima's
-   dark emphasis-100 (#1c1e21) is almost the page color (#1b1b1d), so the
-   tint is a lighter gray, a step below the code block background (#2f3033). */
-[data-theme='dark'] .markdown table:not([class]) {
-  --table-border-color: var(--ifm-color-emphasis-200);
-  --table-tint: #27292d;
-  /* Dark mode: the header row is navy, the same as the boxes in the
-     team-flow diagram (--dg-card-fill and --dg-card-border) */
-  --table-header-tint: #1f2f47;
-  --table-header-line: #3a5578;
-  /* Dark surface (#242526) is lighter than the page, so use the page color */
-  background: var(--ifm-background-color);
-}
-
-.markdown table:not([class]) thead {
-  background: var(--table-header-tint);
+  background: var(--table-background);
 }
 
 /* Turn off Infima's cell borders and its own stripes, which also color the
@@ -847,14 +867,37 @@ ul.table-of-contents > li:last-child > ul {
   background: transparent;
 }
 
-/* Round the corner cells too, so the header and stripe colors stay inside
-   the rounded border. Block tables clip their content, but the
-   table-equal-cols ones use display: table, which doesn't, and the square
-   cell corners stuck out. The radius is 1px smaller to sit inside the border. */
-.markdown table:not([class]) {
-  --table-inner-radius: calc(var(--ifm-card-border-radius, 0.5rem) - 1px);
+.markdown table:not([class]) th,
+.markdown table:not([class]) td {
+  padding: 0.7rem 0.85rem;
+  border: 0;
 }
 
+/* Headers: bold text on the pale blue row, at the same size and color as
+   the cell text, in the Markdown's own sentence case, over a line in the
+   frame's color and width */
+.markdown table:not([class]) th {
+  font-size: inherit;
+  font-weight: var(--ifm-font-weight-bold);
+  background: var(--table-header-tint);
+  border-bottom: var(--table-border-width) solid var(--table-line-color);
+}
+
+/* Striped rows: every second body row gets the gray tint from frame to
+   frame, so the first row under the header stays plain. */
+.markdown table:not([class]) tbody tr:nth-child(2n) > td {
+  background: var(--table-tint);
+}
+
+/* Hover highlights the whole row. It comes after the stripes, with the same
+   specificity, so it wins on striped rows too. */
+.markdown table:not([class]) tbody tr:hover > td {
+  background: var(--table-hover-tint);
+}
+
+/* Round the corner cells, so the header and stripe colors stay inside the
+   rounded frame. Block tables clip their content, but the table-equal-cols
+   ones use display: table, which doesn't. */
 .markdown table:not([class]) thead tr:first-child > :first-child {
   border-top-left-radius: var(--table-inner-radius);
 }
@@ -869,31 +912,6 @@ ul.table-of-contents > li:last-child > ul {
 
 .markdown table:not([class]) tbody tr:last-child > :last-child {
   border-bottom-right-radius: var(--table-inner-radius);
-}
-
-/* Striped rows: every second body row gets the gray tint, so the first
-   row under the header stays plain and the two never merge. */
-.markdown table:not([class]) tbody tr:nth-child(2n) {
-  background: var(--table-tint);
-}
-
-.markdown table:not([class]) th,
-.markdown table:not([class]) td {
-  padding: 0.7rem 1rem;
-  border: 0;
-}
-
-/* Headers: bold, at the same size and color as the cell text, in the
-   Markdown's own sentence case */
-.markdown table:not([class]) th {
-  font-size: inherit;
-  font-weight: var(--ifm-font-weight-bold);
-  /* Light mode has no --table-header-line, so it falls back to the border */
-  border-bottom: 1px solid var(--table-header-line, var(--table-border-color));
-}
-
-.markdown table:not([class]) tbody tr + tr td {
-  border-top: 1px solid var(--table-border-color);
 }
 
 /* Opt-in equal column widths: wrap a Markdown table in
@@ -1085,6 +1103,34 @@ pre code {
 [class*='admonitionHeading'] {
   font-weight: 500;
   letter-spacing: 0.06em;
+}
+
+/* ---------- Note admonitions ----------
+   :::note boxes use Infima's "secondary" color, which is plain gray. Slate
+   indigo instead: related to the site's deep blue, but distinct from the
+   light blue :::info box and from the selected sidebar item. Body text keeps
+   the normal text color; only the box, border, heading and icon are tinted. */
+.alert--secondary {
+  --ifm-alert-background-color: #eef0fa;
+  --ifm-alert-background-color-highlight: rgb(91 106 191 / 15%);
+  --ifm-alert-border-color: #5b6abf;
+  --ifm-alert-foreground-color: var(--ifm-font-color-base);
+  --note-accent: #3a4796;
+}
+
+[data-theme='dark'] .alert--secondary {
+  --ifm-alert-background-color: #1f2238;
+  --ifm-alert-background-color-highlight: rgb(125 139 224 / 15%);
+  --ifm-alert-border-color: #7d8be0;
+  --note-accent: #aab4f0;
+}
+
+.alert--secondary [class*='admonitionHeading'] {
+  color: var(--note-accent);
+}
+
+.alert--secondary [class*='admonitionIcon'] svg {
+  fill: var(--note-accent);
 }
 
 /* ---------- Example admonitions ----------
