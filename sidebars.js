@@ -31,7 +31,7 @@ tutorialSidebar: [
         title: 'Welcome',
       },
       collapsible: true,
-      collapsed: true, // Keeps the intro folder open by default
+      collapsed: false, // Notes opens with every top-level category expanded
       items: [
         'intro/intro',
         'intro/intro-about-me', 
@@ -45,7 +45,7 @@ tutorialSidebar: [
       className: 'sidebar-icon sidebar-icon--ai',
       link: {type: 'doc', id: 'ai-stuff/about-ai-stuff'},
       collapsible: true,
-      collapsed: true,
+      collapsed: false,
       items: [
         'ai-stuff/prompt-workflow-agent',
         'ai-stuff/llms-txt',
@@ -74,9 +74,10 @@ tutorialSidebar: [
       className: 'sidebar-icon sidebar-icon--craft',
       link: {type: 'doc', id: 'tw-stuff/about-tw-stuff'},
       collapsible: true,
-      collapsed: true,
+      collapsed: false,
       items: [
         'tw-stuff/add-vale-linter',
+        'tw-stuff/what-is-mdx',
         {
           type: 'category',
           label: 'Cross-functional collaboration',

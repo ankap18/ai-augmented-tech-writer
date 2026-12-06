@@ -4,6 +4,8 @@
 Docusaurus
 Diátaxis
 MDX
+[Mm]arkdown
+HTML
 Vale
 [Ll]ychee
 GitHub
@@ -49,6 +51,10 @@ Contentful
 Figma
 Snagit
 Camtasia
+Astro
+Fumadocs
+Mintlify
+Nextra
 
 # Terms and code names
 NDAs

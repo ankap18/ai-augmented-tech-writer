@@ -188,7 +188,7 @@
    the arrow, and the first line of the row stay on one center line. */
 .timeline {
   --pill-width: 6.25rem;
-  --pill-gap: 1.1rem;
+  --pill-gap: 1.5rem;
   --pill-height: 1.6rem;
   --row-height: 3rem;
   --box-bg: var(--ifm-background-surface-color);
@@ -204,24 +204,35 @@
   padding: 0 0 0.75rem calc(var(--pill-width) + var(--pill-gap));
 }
 
-/* The line, drawn per entry so it can stop at the first and last pill. */
+/* The lines are dotted and stop short of what they join, with a small gap
+   (--line-gap) at each end. The dots are a repeating radial gradient rather
+   than a dotted border, so they come out round in every browser. */
+.timeline {
+  --line-gap: 4px;
+  /* Small dots need more contrast than a solid line: a darker gray in light
+     mode. Dark mode keeps the lighter step, which already reads well. */
+  --line-color: var(--ifm-color-emphasis-600);
+  --pill-top: calc((var(--row-height) - var(--pill-height)) / 2);
+}
+
+[data-theme='dark'] .timeline {
+  --line-color: var(--ifm-color-emphasis-400);
+}
+
+/* The vertical line, drawn per entry: from just below this entry's pill to
+   just above the next entry's pill. The last entry has none. */
 .timelineItem::before {
   content: '';
   position: absolute;
-  top: 0;
-  bottom: 0;
+  top: calc(var(--pill-top) + var(--pill-height) + var(--line-gap));
+  bottom: calc(var(--line-gap) - var(--pill-top));
   left: calc(var(--pill-width) / 2 - 1px);
   width: 2px;
-  background: var(--ifm-color-emphasis-300);
-}
-
-.timelineItem:first-child::before {
-  top: calc(var(--row-height) / 2);
+  background: radial-gradient(circle, var(--line-color) 1px, transparent 1.2px) center / 2px 5px space;
 }
 
 .timelineItem:last-child::before {
-  bottom: auto;
-  height: calc(var(--row-height) / 2);
+  display: none;
 }
 
 /* Solid fill, so the line doesn't show through the pill in light mode. */
@@ -245,18 +256,18 @@
   transition: background-color var(--entry-transition), color var(--entry-transition);
 }
 
-/* A short line from the pill to the box, so the two read as one entry.
-   When the entry is open, the arrow takes its place. */
+/* A short dotted line from the pill to the box, so the two read as one
+   entry, with the same gap at both ends. When the entry is open, the arrow
+   takes its place. */
 .yearPill::after {
   content: '';
   position: absolute;
   top: 50%;
-  left: 100%;
-  width: calc(var(--pill-gap) + 1.5px);
-  height: 1.5px;
-  margin-top: -0.75px;
-  background: var(--ifm-color-emphasis-300);
-  transition: background-color var(--entry-transition);
+  left: calc(100% + var(--line-gap));
+  width: calc(var(--pill-gap) - 2 * var(--line-gap));
+  height: 2px;
+  margin-top: -1px;
+  background: radial-gradient(circle, var(--line-color) 1px, transparent 1.2px) center / 5px 2px space;
 }
 
 .timelineItemOpen .yearPill::after {
@@ -274,7 +285,7 @@
 }
 
 .timelineItem:hover .yearPill::after {
-  background: var(--ifm-color-primary);
+  --line-color: var(--ifm-color-primary);
 }
 
 .timelineItemOpen .yearPill,
@@ -400,7 +411,8 @@
 @media (max-width: 480px) {
   .timeline {
     --pill-width: 5.25rem;
-    --pill-gap: 0.9rem;
+    --pill-gap: 1.2rem;
+    --line-gap: 3px;
   }
 
   .yearPill {

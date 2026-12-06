@@ -1,10 +1,14 @@
-/* A borderless table in a rounded card: row dividers only, a tinted header,
-   and a row highlight on hover. */
+/* The same card as Markdown tables: a mid blue frame, a pale blue header row
+   with a mid blue line under it, and full-width gray stripes on every second
+   row. The colors are the --table-* variables in src/css/custom.css. The
+   wrapper draws the frame and clips the rows to its rounded corners, and
+   scrolls sideways on narrow screens. */
 .wrapper {
   margin-bottom: var(--ifm-leading);
   overflow-x: auto;
-  border: 1px solid var(--ifm-color-emphasis-200);
+  border: var(--table-border-width) solid var(--table-line-color);
   border-radius: var(--ifm-card-border-radius, 0.5rem);
+  background: var(--table-background);
 }
 
 .table {
@@ -14,16 +18,10 @@
   border-collapse: collapse;
 }
 
-.table thead {
-  background: var(--ifm-color-emphasis-100);
-}
-
-/* Turn off Infima's zebra stripes and cell borders */
+/* Turn off Infima's stripes, which also color the header row, and its cell
+   borders */
 .table tr {
   border: 0;
-}
-
-.table tr:nth-child(2n) {
   background: transparent;
 }
 
@@ -35,20 +33,24 @@
   vertical-align: middle;
 }
 
+/* Headers: bold text on the pale blue row, at the same size and color as the
+   cell text, over a line in the frame's color */
 .table th {
-  color: var(--ifm-color-emphasis-700);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-size: inherit;
+  font-weight: var(--ifm-font-weight-bold);
+  background: var(--table-header-tint);
+  border-bottom: var(--table-border-width) solid var(--table-line-color);
 }
 
-.table tbody tr + tr {
-  border-top: 1px solid var(--ifm-color-emphasis-200);
+/* Striped rows: every second body row gets the gray tint, so the first row
+   under the header stays plain */
+.table tbody tr:nth-child(2n) {
+  background: var(--table-tint);
 }
 
+/* Hover highlights the whole row, striped or not */
 .table tbody tr:hover {
-  background: var(--ifm-color-emphasis-100);
+  background: var(--table-hover-tint);
 }
 
 /* The method column is only as wide as its label */
