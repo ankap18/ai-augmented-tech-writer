@@ -1,0 +1,160 @@
+/*
+ * Three registered numbers drive the motion. They need @property so the
+ * browser can animate them; unregistered custom properties jump.
+ *   --aih-w    0 → 1 → 0 forever: the breathing wave. Runs all the time,
+ *              but moves nothing while --aih-amp is 0.
+ *   --aih-amp  strength: 0 at rest, fades to 1 on hover and back on leave,
+ *              so the motion eases in and out instead of snapping.
+ *   --aih-r    0 → 1 per ripple: how far a ring has spread.
+ */
+@property --aih-w {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --aih-amp {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --aih-r {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+.head {
+  /* Fills its container's height, like the navbar's logo <img> did. */
+  display: block;
+  height: 100%;
+  width: auto;
+  aspect-ratio: 1;
+  /* Wires and ripples reach past the 24 × 24 box. */
+  overflow: visible;
+  /* Keep the drawing in the navbar text color even when the brand link
+     turns blue on hover, so the blue ripples stand out against it. */
+  color: var(--ifm-navbar-link-color);
+  --aih-amp: 0;
+  transition: --aih-amp 0.6s ease-in-out;
+}
+
+.head path,
+.head circle {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Hover or keyboard focus on the navbar brand, or hover on the icon. */
+:global(.navbar__brand):hover .head,
+:global(.navbar__brand):focus-visible .head,
+.head:hover {
+  --aih-amp: 1;
+}
+
+/* Breathing. Each wire scales from the head edge (x = 10.498), down to
+   half length at the deepest point. Nodes and the hook move by
+   (distance to head) × (1 − scale), so they stay on the end of their wire.
+   --i staggers the wires into a top-to-bottom wave. */
+.wire,
+.node,
+.hook {
+  --s: calc(1 - 0.5 * var(--aih-amp) * var(--aih-w));
+  animation: breathe 2.6s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.22s);
+}
+
+.wire {
+  transform-box: view-box;
+  transform-origin: 10.498px 0;
+  transform: scaleX(var(--s));
+}
+
+.node,
+.hook {
+  transform: translateX(calc(var(--dist) * (1 - var(--s)) * 1px));
+}
+
+.top {
+  --i: 0;
+  --dist: 6.874;
+}
+
+.stub {
+  --i: 1;
+}
+
+.mid {
+  --i: 2;
+  --dist: 8.248;
+}
+
+.bot {
+  --i: 3;
+  --dist: 6.874;
+}
+
+.hook {
+  --i: 3;
+  --dist: 2.874;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    --aih-w: 0;
+  }
+  50% {
+    --aih-w: 1;
+  }
+}
+
+/* Ripples. The radius grows (not the scale) so the ring line stays thin.
+   The fade starts fully opaque, tapers off, and reaches 0 at the end of
+   each cycle, so the restart never shows. Faded in and out by --aih-amp. */
+.head .ring {
+  stroke: var(--ifm-color-primary);
+  stroke-width: 0.8;
+  animation: ripple 3.6s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+  animation-delay: calc(var(--i) * 1.2s);
+  r: calc((1.5 + var(--aih-r) * 1.8) * 1px);
+  opacity: calc((1 - var(--aih-r)) * (1.3 - 0.6 * var(--aih-r)) * var(--aih-amp));
+}
+
+@keyframes ripple {
+  0% {
+    --aih-r: 0;
+  }
+  100% {
+    --aih-r: 1;
+  }
+}
+
+/* The smile widens. Both paths use M + c, so the browser can morph
+   one into the other. Browsers without CSS `d` keep the normal smile. */
+.smile {
+  transition: d 0.45s ease-in-out;
+}
+
+:global(.navbar__brand):hover .smile,
+:global(.navbar__brand):focus-visible .smile,
+.head:hover .smile {
+  d: path('M16.1 16.7c0.8 2 3.1 2.1 4.2 1.75');
+}
+
+/* Visitors who ask for less motion get the still icon. */
+@media (prefers-reduced-motion: reduce) {
+  .head,
+  .head * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .head .ring {
+    display: none;
+  }
+}

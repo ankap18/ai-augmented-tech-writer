@@ -7,6 +7,13 @@ description: Significant updates to the AI-Augmented Tech Writer website.
 
 Significant updates to the website, newest first.
 
+## December 10, 2026
+
+- Added a **Documenting GraphQL** page to **Docs craft**, with notes on what GraphQL is, how it differs from REST, how to read a query, and how to write the schema descriptions and guides that a GraphQL API needs.
+- Redrew the AI head logo with a smiling eye, and animated it in the top navigation bar. When you point to the logo, its wires move, the smile widens, and blue ripples spread from the circuit nodes. Visitors who turn on reduced motion in their system settings see a still logo.
+- Replaced the house icon in the breadcrumbs with a circuit-style house that matches the logo, and added a **Home** label that appears when you point to it.
+- Changed how a table row looks under the pointer. Instead of a blue background, the row gets blue lines along its top and bottom edges and a blue bar at each end, so the gray stripes stay visible. The list of endpoints on the "Synonyms API reference" page matches.
+
 ## December 6, 2026
 
 - Added a **What is MDX?** page to **Docs craft**, with notes on what MDX is, where it's used, how to write it, and the caveats that break builds.

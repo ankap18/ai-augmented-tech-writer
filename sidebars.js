@@ -78,6 +78,7 @@ tutorialSidebar: [
       items: [
         'tw-stuff/add-vale-linter',
         'tw-stuff/what-is-mdx',
+        'tw-stuff/documenting-graphql',
         {
           type: 'category',
           label: 'Cross-functional collaboration',
