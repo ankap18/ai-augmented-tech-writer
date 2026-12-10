@@ -9,6 +9,7 @@ HTML
 Vale
 [Ll]ychee
 GitHub
+GitLab
 YAML
 (?i)ankap
 [Aa]gentic
@@ -67,6 +68,14 @@ repo
 Transifex
 autocorrect
 gettext
+
+# API terms
+APIs
+GraphQL
+GraphiQL
+SpectaQL
+[Ee]nums?
+nullable
 
 # AI and retrieval terms
 afdocs

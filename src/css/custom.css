@@ -816,9 +816,16 @@ ul.table-of-contents > li:last-child > ul {
   --table-header-tint: color-mix(in srgb, var(--ifm-color-primary) 12%, white);
   /* Gray for the striped rows */
   --table-tint: var(--ifm-color-emphasis-100);
-  /* Hovered row: a faint brand blue, so it shows on plain and striped rows
-     alike and stays lighter than the header (12%) */
-  --table-hover-tint: color-mix(in srgb, var(--ifm-color-primary) 10%, white);
+  /* Hovered row: brand blue lines above and below it, which show on plain
+     and striped rows alike. The card frame closes the sides. The theme's own
+     blue, so dark mode needs no override. */
+  --table-hover-line: var(--ifm-color-primary);
+  --table-hover-lines:
+    linear-gradient(var(--table-hover-line), var(--table-hover-line)),
+    linear-gradient(var(--table-hover-line), var(--table-hover-line));
+  /* Plus a bar on the row's left edge, like the active TOC rail */
+  --table-hover-bar: linear-gradient(var(--table-hover-line), var(--table-hover-line));
+  --table-hover-bar-width: 3px;
   /* Page color, so tables inside tinted <details> boxes still read as cards.
      Light mode uses the surface color, because Infima's light
      --ifm-background-color is transparent and the box tint showed through. */
@@ -836,8 +843,6 @@ ul.table-of-contents > li:last-child > ul {
   --table-line-color: color-mix(in srgb, var(--ifm-color-primary) 60%, var(--ifm-background-color));
   --table-header-tint: #1f2f47;
   --table-tint: #27292d;
-  /* A dim blue between the page and the navy header */
-  --table-hover-tint: color-mix(in srgb, var(--ifm-color-primary) 12%, var(--ifm-background-color));
   /* Dark surface (#242526) is lighter than the page, so use the page color */
   --table-background: var(--ifm-background-color);
 }
@@ -889,10 +894,34 @@ ul.table-of-contents > li:last-child > ul {
   background: var(--table-tint);
 }
 
-/* Hover highlights the whole row. It comes after the stripes, with the same
-   specificity, so it wins on striped rows too. */
+/* Hover draws a line above and below the row, and the stripes stay. The
+   lines are background images, so the row doesn't grow, and they sit over
+   the stripe's background color without replacing it. Inset shadows left
+   slivers at the cell edges on scaled screens. */
 .markdown table:not([class]) tbody tr:hover > td {
-  background: var(--table-hover-tint);
+  background-image: var(--table-hover-lines);
+  background-size: 100% 1px;
+  background-position: top, bottom;
+  background-repeat: no-repeat;
+}
+
+/* The first and last cells add the accent bars as a third layer */
+.markdown table:not([class]) tbody tr:hover > td:first-child,
+.markdown table:not([class]) tbody tr:hover > td:last-child {
+  background-image: var(--table-hover-lines), var(--table-hover-bar);
+  background-size: 100% 1px, 100% 1px, var(--table-hover-bar-width) 100%;
+  background-position: top, bottom, left;
+}
+
+.markdown table:not([class]) tbody tr:hover > td:last-child {
+  background-position: top, bottom, right;
+}
+
+/* A one-column row gets both bars, in a fourth layer */
+.markdown table:not([class]) tbody tr:hover > td:only-child {
+  background-image: var(--table-hover-lines), var(--table-hover-bar), var(--table-hover-bar);
+  background-size: 100% 1px, 100% 1px, var(--table-hover-bar-width) 100%, var(--table-hover-bar-width) 100%;
+  background-position: top, bottom, left, right;
 }
 
 /* Round the corner cells, so the header and stripe colors stay inside the
