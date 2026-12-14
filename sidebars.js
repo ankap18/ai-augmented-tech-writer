@@ -79,6 +79,7 @@ tutorialSidebar: [
         'tw-stuff/add-vale-linter',
         'tw-stuff/what-is-mdx',
         'tw-stuff/documenting-graphql',
+        'tw-stuff/writing-for-translation',
         {
           type: 'category',
           label: 'Cross-functional collaboration',
