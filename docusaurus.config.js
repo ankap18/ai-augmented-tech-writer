@@ -383,6 +383,12 @@ const config = {
             label: 'About me',
             position: 'right',
           },
+          // Search placed explicitly, so it comes before the GitHub icon.
+          // Without this item, Docusaurus adds search at the very end.
+          {
+            type: 'search',
+            position: 'right',
+          },
           // Icon-only link. The icon is drawn in custom.css
           // (.header-github-link) with the same SVG as the footer.
           {

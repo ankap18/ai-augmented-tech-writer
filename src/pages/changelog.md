@@ -7,6 +7,11 @@ description: Significant updates to the AI-Augmented Tech Writer website.
 
 Significant updates to the website, newest first.
 
+## December 14, 2026
+
+- Added a **Writing for translation** page to **Docs craft**, with rules for writing unambiguous English, before-and-after examples that show what goes wrong in Ukrainian, Spanish, and German, and recommendations for AI translation.
+- Added a `/translation-check` skill that reviews text against the rules on the "Writing for translation" page, and used it to clarify the **Run Vale in VS Code** page.
+
 ## December 10, 2026
 
 - Added a **Documenting GraphQL** page to **Docs craft**, with notes on what GraphQL is, how it differs from REST, how to read a query, and how to write the schema descriptions and guides that a GraphQL API needs.

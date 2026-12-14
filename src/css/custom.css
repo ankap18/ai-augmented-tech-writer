@@ -1163,27 +1163,24 @@ pre code {
 }
 
 /* ---------- Example admonitions ----------
-   :::example boxes (src/theme/Admonition/Types.js). Warm amber, the same
-   family as the "docs" color in the team-flow diagram, so examples stand out
-   from the blue UI without clashing with it. The body text keeps the normal
-   text color; only the box, heading and labels are tinted. */
+   :::example boxes (src/theme/Admonition/Types.js). The brand blue of the
+   table headers: the box is the header-row tint (--table-header-tint), and
+   the border and heading are the brand blue itself, so they follow the
+   theme in both modes. The body text keeps the normal text color; only the
+   box, heading and labels are tinted. */
 .alert--example {
-  --ifm-alert-background-color: #fdf6e8;
-  --ifm-alert-background-color-highlight: rgb(224 168 74 / 15%);
-  --ifm-alert-border-color: #e0a84a;
+  --ifm-alert-background-color: var(--table-header-tint);
+  --ifm-alert-background-color-highlight: color-mix(in srgb, var(--ifm-color-primary) 15%, transparent);
+  --ifm-alert-border-color: var(--ifm-color-primary);
   --ifm-alert-foreground-color: var(--ifm-font-color-base);
-  --example-accent: #8a5a12;
+  --example-accent: var(--ifm-color-primary);
   --example-before: #b42318;
-  --example-after: #1a7f37;
+  --example-after: #16703a;
 }
 
 [data-theme='dark'] .alert--example {
-  --ifm-alert-background-color: #2a2416;
-  --ifm-alert-background-color-highlight: rgb(250 199 117 / 12%);
-  --ifm-alert-border-color: #c08a2e;
-  --example-accent: #fac775;
-  --example-before: #f47067;
-  --example-after: #57ab5a;
+  --example-before: #ff8f86;
+  --example-after: #6fc372;
 }
 
 .alert--example [class*='admonitionHeading'] {

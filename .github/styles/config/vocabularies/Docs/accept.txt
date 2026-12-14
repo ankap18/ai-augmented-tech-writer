@@ -97,3 +97,4 @@ llms\.txt
 [Ee]nablement
 [Oo]verpromis(e|es|ing)
 Inkeep
+[Nn]ominalization

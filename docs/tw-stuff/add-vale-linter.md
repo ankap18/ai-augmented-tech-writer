@@ -11,9 +11,9 @@ keywords:
   - Google Developer Style Guide
 ---
 
-This guide shows how to run Vale in VS Code using the Google Developer Style Guide. Running Vale in the editor takes two parts: the Vale command-line tool and the VS Code extension that talks to it.
+This guide shows how to run Vale in VS Code with the Google Developer Style Guide. Running Vale in the editor takes two parts: the Vale command-line tool and the VS Code extension that connects to the command-line tool.
 
-I used an AI assistant to walk me through this. Its instructions weren't perfect; I had to clarify some options, and it gave me the wrong extension name. But I got it working and documented what actually worked.
+An AI assistant guided me through the setup. Its instructions weren't perfect; I had to clarify some options, and it gave me the wrong extension name. But I set up Vale successfully and documented the steps that worked.
 
 1. Install Vale.
 
@@ -23,7 +23,7 @@ I used an AI assistant to walk me through this. Its instructions weren't perfect
 
     Vale reads its settings from a file named `.vale.ini` in the root folder of the repository. This file tells Vale where to keep style files, which style packages to download, and which styles to apply to files.
 
-    > I already had this file because it was added for the PR workflow using GitHub Actions. Mine includes this content:
+    > I already had this file, because I added it for the pull request (PR) workflow that runs in GitHub Actions. Mine includes this content:
 
         ```ini
         # Where Vale keeps its styles. Downloaded packages land here too.
@@ -54,4 +54,4 @@ I used an AI assistant to walk me through this. Its instructions weren't perfect
     vale sync
     ```
 
-    This command downloads the Google style into `.github/styles` (the folder is specified in the configuration file).
+    This command downloads the Google style package into `.github/styles` (the folder is specified in the configuration file).
