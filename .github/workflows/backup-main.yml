@@ -24,7 +24,7 @@ jobs:
     steps:
       # Download your repository's code onto the VM.
       # Only the latest commit is needed, because the tag points at it.
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       # Create the tag and push it to GitHub.
       - name: Tag the commit as a backup
